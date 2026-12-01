@@ -1,0 +1,36 @@
+plugins { id 'com.android.application'; id 'org.jetbrains.kotlin.android' }
+android {
+    namespace 'com.primaldivinity.game'
+    compileSdk 34
+    defaultConfig {
+        applicationId 'com.primaldivinity.game'
+        minSdk 24; targetSdk 34
+        versionCode (System.getenv('VERSION_CODE') ?: '1').toInteger()
+        versionName System.getenv('VERSION_NAME') ?: '0.1.0'
+    }
+    signingConfigs {
+        release {   // only active when the keystore secrets are provided by CI
+            if (System.getenv('KEYSTORE_FILE')) {
+                storeFile file(System.getenv('KEYSTORE_FILE')); storePassword System.getenv('KEYSTORE_PASSWORD')
+                keyAlias System.getenv('KEY_ALIAS'); keyPassword System.getenv('KEY_PASSWORD')
+            }
+        }
+    }
+    buildTypes {
+        release { minifyEnabled false; if (System.getenv('KEYSTORE_FILE')) signingConfig signingConfigs.release }
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+    kotlinOptions { jvmTarget = '17' }
+    sourceSets { main { assets.srcDirs = ["$buildDir/generated/www"] } }
+}
+dependencies { implementation 'androidx.webkit:webkit:1.11.0' }
+
+// Copies the unmodified web game (repo root) into the APK's assets/www. Original files are never edited.
+tasks.register('syncWeb', Copy) {
+    from("${rootProject.projectDir}/..") {
+        include 'index.html', 'pd_core.js', 'pd_engine.js', 'policies.js', 'assets/**'
+        into 'www'
+    }
+    into "$buildDir/generated"
+}
+preBuild.dependsOn 'syncWeb'

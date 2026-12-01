@@ -1,0 +1,41 @@
+{
+ "tuning_seeds": [
+  11,
+  23,
+  37,
+  41,
+  59
+ ],
+ "heldout_seeds": [
+  101,
+  103,
+  107,
+  109,
+  113
+ ],
+ "tuning": {
+  "claude_only": 0.6952,
+  "all_plugins_safety": 0.6852,
+  "all_plugins_priority": 0.6877,
+  "all_plugins_weighted": 0.6864,
+  "all_plugins_half": 0.6898,
+  "claude+grok": 0.6589,
+  "claude+gemini+chatgpt": 0.7001,
+  "blend_base+all": 0.7067,
+  "blend_base+all_half": 0.6715
+ },
+ "heldout": {
+  "claude_only": 0.663,
+  "all_plugins_safety": 0.6448,
+  "all_plugins_priority": 0.67,
+  "all_plugins_weighted": 0.6453,
+  "all_plugins_half": 0.653,
+  "claude+grok": 0.6472,
+  "claude+gemini+chatgpt": 0.6606,
+  "blend_base+all": 0.6745,
+  "blend_base+all_half": 0.6727
+ },
+ "picked_on_tuning": "blend_base+all",
+ "adopted": "blend_base+all",
+ "adopted_reason": "beats claude_only on held-out"
+}

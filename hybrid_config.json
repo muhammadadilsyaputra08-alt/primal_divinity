@@ -1,0 +1,107 @@
+{
+ "version": "0.1.0",
+ "strategy": "safety_first",
+ "cap": 0.6,
+ "base_avatar": "claude",
+ "plugins": [
+  {
+   "name": "claude_panic_guard",
+   "owner": "claude",
+   "weight": 1.0,
+   "priority": 9,
+   "when": [
+    [
+     "threat",
+     ">",
+     0.35
+    ]
+   ],
+   "delta": {
+    "flee": 0.25,
+    "explore": -0.2,
+    "worship": -0.2
+   }
+  },
+  {
+   "name": "claude_night_rest",
+   "owner": "claude",
+   "weight": 1.0,
+   "priority": 3,
+   "when": [
+    [
+     "night",
+     ">",
+     0.5
+    ],
+    [
+     "threat",
+     "<",
+     0.2
+    ]
+   ],
+   "delta": {
+    "rest": 0.15
+   }
+  }
+ ],
+ "base_params": {
+  "curve": {
+   "eat": 0.8175,
+   "forage": 0.875,
+   "drink": 0.8175,
+   "rest": 0.895,
+   "flee": 0.9375,
+   "gather": 0.9875,
+   "craft": 1.0125,
+   "socialize": 1.0,
+   "worship": 1.0125,
+   "explore": 1.0,
+   "hunt": 1.025,
+   "tame": 1.0375,
+   "build": 1.0
+  },
+  "mult": {
+   "eat": 1.07,
+   "forage": 1.1175,
+   "drink": 1.125,
+   "rest": 1.0,
+   "flee": 1.4625,
+   "gather": 1.0325,
+   "craft": 1.0825,
+   "socialize": 1.1125,
+   "worship": 0.965,
+   "explore": 0.98,
+   "hunt": 0.8625,
+   "tame": 0.95,
+   "build": 1.045
+  },
+  "bias": {
+   "eat": 0.02,
+   "forage": 0.01,
+   "drink": 0.02,
+   "rest": -0.005,
+   "flee": 0.025,
+   "gather": 0.0338,
+   "craft": 0.0263,
+   "socialize": 0.01,
+   "worship": 0.005,
+   "explore": 0.0075,
+   "hunt": -0.01,
+   "tame": -0.0125,
+   "build": 0.015
+  },
+  "surplus_bonus": 0.28,
+  "hysteresis": 0.0725,
+  "q_weight": 0.3075,
+  "surplus_actions": [
+   "build",
+   "craft",
+   "explore",
+   "gather",
+   "socialize",
+   "tame",
+   "worship"
+  ],
+  "temperature": 0.0
+ }
+}

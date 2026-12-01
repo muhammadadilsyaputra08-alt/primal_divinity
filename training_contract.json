@@ -1,0 +1,66 @@
+{
+ "contract_version": "1.0.0",
+ "game": "Primal Divinity",
+ "shared_by": ["Claude", "ChatGPT", "Gemini", "Grok"],
+ "rules": [
+  "Core simulation and original assets are read-only; AI contributions only add policy parameters, plugins or modules.",
+  "Every AI receives the same observation and must return action scores over the same action space.",
+  "No external API is allowed at decision time; policies are pure functions of (observation, params, rng).",
+  "Internal strategy of each AI is free: only the interfaces below are standardized."
+ ],
+ "observation": {
+  "needs": "dict food|water|energy|safety|social, each 0..1 (1 = satisfied)",
+  "health": "0..100", "age": "ticks", "tod": "0..1 (>0.7 = night)",
+  "threat_dist": "tiles to nearest predator (99 if none visible)", "threat_mem": "0/1 threat seen in last 60 ticks",
+  "dist": "dict food|water|wood|stone -> tiles to nearest known source (99 unknown; includes memory)",
+  "inv": "dict food|wood|stone|bone -> count", "altar_dist": "tiles", "humans_near": "int within 5 tiles",
+  "herb_near": "0/1 untamed herbivore within 8 tiles", "knowledge_n": "int", "belief": "0..1", "has_home": "bool",
+  "traits": "list of trait ids", "personality": "dict boldness|sociability|curiosity|devotion|diligence 0..1",
+  "q": "dict action -> learned value"
+ },
+ "personality": {"dims": ["boldness","sociability","curiosity","devotion","diligence"],
+  "from_traits": {"curious":{"curiosity":0.25},"inventive":{"curiosity":0.1},"aggressive":{"boldness":0.2},"cautious":{"boldness":-0.25},
+   "resilient":{"boldness":0.1,"diligence":0.1},"social":{"sociability":0.3},"devoted":{"devotion":0.3},"intelligent":{"diligence":0.05}},
+  "baseline": 0.5, "jitter": 0.15},
+ "traits": {"list": ["curious","cautious","aggressive","intelligent","inventive","social","devoted","resilient"], "per_agent": 2},
+ "actions": ["eat","forage","drink","rest","flee","gather","craft","socialize","worship","explore","hunt","tame","build"],
+ "features": {
+  "u_food":"1-needs.food","u_water":"1-needs.water","u_energy":"1-needs.energy","u_social":"1-needs.social",
+  "threat":"max(0,1-threat_dist/8)","threat_mem":"obs.threat_mem","has_food":"inv.food>0","stock_gap":"max(0,1-(wood+stone)/6)",
+  "has_mats":"(wood+stone+bone)>=2","has_offering":"inv.food>=2","herb_near":"obs.herb_near","humans_near":"obs.humans_near>0",
+  "need_home":"inv.wood>=4 and not has_home","night":"tod>0.7","surplus":"min(needs.food,water,energy)>0.6","belief":"obs.belief"
+ },
+ "base_utility": {
+  "eat":"u_food*has_food","forage":"u_food*(1-0.7*has_food)","drink":"u_water","rest":"u_energy*(0.7+0.3*night)",
+  "flee":"max(threat,0.25*threat_mem)","gather":"0.5*stock_gap","craft":"0.4*has_mats","socialize":"u_social*humans_near",
+  "worship":"has_offering*(0.15+0.5*belief)","explore":"0.25 (always feasible)","hunt":"0.9*u_food*herb_near","tame":"0.3*herb_near*has_food","build":"0.4*need_home"
+ },
+ "gating": "trait/personality/bias/surplus/q terms apply only when base_utility>0 (explore always feasible)",
+ "decision": {
+  "formula": "score[a]=mult[a]*base[a]^curve[a] + bias[a] + trait_fx[a] + pers_fx[a] + surplus_bonus(if surplus & a in surplus_actions) + q_weight*q[a] + hysteresis(if a==prev)",
+  "selection": "argmax if temperature==0 else softmax sampling with seeded rng",
+  "preemption": "flee preempts any task when threat>0.5",
+  "trait_fx": {"curious":{"explore":0.3,"craft":0.25},"cautious":{"flee":0.3,"hunt":-0.2},"aggressive":{"hunt":0.3,"flee":-0.2},
+   "intelligent":{"craft":0.1,"gather":0.05},"inventive":{"craft":0.3},"social":{"socialize":0.3},"devoted":{"worship":0.35},"resilient":{"rest":-0.1,"flee":-0.05}},
+  "pers_fx": {"explore":["curiosity",0.2],"socialize":["sociability",0.2],"worship":["devotion",0.2],"gather":["diligence",0.15],"hunt":["boldness",0.15]},
+  "policy_schema": {"curve":"dict a->float (default 1)","mult":"dict a->float (default 1)","bias":"dict a->float","surplus_bonus":"float","surplus_actions":"list",
+   "hysteresis":"float","q_weight":"float","temperature":"float"},
+  "plugin_schema": {"name":"str","owner":"str","weight":"float","priority":"int","when":"list of [feature,op,value] (AND; ops > < >= <=)","delta":"dict action->float"},
+  "conflict_strategies": ["weighted_sum","priority","safety_first"]
+ },
+ "trait_evolution": {"inheritance":"child gets 1 trait from each parent (or random if single parent)","mutation_rate":0.05,
+  "experience_drift":"trait pair may swap one trait after >=3 consistent experiences (e.g. surviving predator -> cautious)","max_traits":2},
+ "memory": {"capacity":24,"kinds":["food","water","wood","stone","threat","ritual","combo_failed","disaster"],"decay_per_tick":0.002,"note":"locations seen within vision radius 9 are retained"},
+ "knowledge": {"items":["axe","knife","torch","spear"],"recipes":{"stone+wood":"axe","stone+stone":"knife","wood+wood":"torch","bone+wood":"spear"},
+  "transfer":"socialize teaches one missing item with p=0.7 (0.9 if intelligent)"},
+ "learning": {"rule":"q[a]+=alpha*(r-q[a])","alpha":0.15,"r":"mean need gain during task + 0.5*discovery - 0.3*damage"},
+ "belief": {"range":[0,1],"update":{"bless":0.2,"curse":-0.05,"ignored":-0.03,"lightning_with_bless":0.1},"init":"0.2+0.4*devoted"},
+ "ideology": {"doctrines":["lightning_is_approval","offering_brings_luck","pond_is_pure","beast_is_guardian"],"rule":"doctrine strength += 0.05 per consistent ritual outcome; inherited at 0.5 by newborns"},
+ "reward": {"per_tick_shaped":{"need_satisfaction":1.0,"damage":-0.5,"discovery":0.5,"ritual_bless":0.2,"death":-5.0}},
+ "evaluation": {
+  "metrics": ["survival_rate","resource_efficiency","crafting_discovery","exploration","threat_response","social_cooperation","ritual_frequency","adaptability","knowledge_transfer","decision_consistency"],
+  "range": "each 0..1",
+  "composite_weights": {"survival_rate":0.3,"resource_efficiency":0.1,"crafting_discovery":0.1,"exploration":0.08,"threat_response":0.12,"social_cooperation":0.08,"ritual_frequency":0.04,"adaptability":0.1,"knowledge_transfer":0.04,"decision_consistency":0.04}
+ },
+ "sandbox": {"same_seed_across_ais": true, "baseline_immutable": true, "trace_fields": ["tick","agent","top3","chosen","features","conflicts"]}
+}

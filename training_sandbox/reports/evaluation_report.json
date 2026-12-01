@@ -1,0 +1,429 @@
+{
+ "seeds": [
+  11,
+  23,
+  37,
+  41,
+  59
+ ],
+ "scenarios": [
+  "temperate",
+  "predator_siege",
+  "famine_shock",
+  "devout_world"
+ ],
+ "summary": {
+  "baseline": {
+   "survival_rate": 0.3292,
+   "resource_efficiency": 0.6141,
+   "crafting_discovery": 0.925,
+   "exploration": 0.684,
+   "threat_response": 0.1548,
+   "social_cooperation": 0.6075,
+   "ritual_frequency": 0.0986,
+   "adaptability": 0.8705,
+   "knowledge_transfer": 0.1521,
+   "decision_consistency": 0.6785,
+   "composite": 0.4988
+  },
+  "claude": {
+   "survival_rate": 0.4834,
+   "resource_efficiency": 0.6697,
+   "crafting_discovery": 0.95,
+   "exploration": 0.7597,
+   "threat_response": 0.4962,
+   "social_cooperation": 0.7432,
+   "ritual_frequency": 0.1414,
+   "adaptability": 0.9717,
+   "knowledge_transfer": 0.2688,
+   "decision_consistency": 0.9079,
+   "composite": 0.6366
+  },
+  "hybrid": {
+   "survival_rate": 0.6792,
+   "resource_efficiency": 0.6914,
+   "crafting_discovery": 1.0,
+   "exploration": 0.7402,
+   "threat_response": 0.6299,
+   "social_cooperation": 0.6318,
+   "ritual_frequency": 0.1507,
+   "adaptability": 0.9607,
+   "knowledge_transfer": 0.3208,
+   "decision_consistency": 0.9664,
+   "composite": 0.7118
+  },
+  "chatgpt": {
+   "survival_rate": 0.475,
+   "resource_efficiency": 0.6568,
+   "crafting_discovery": 0.925,
+   "exploration": 0.7697,
+   "threat_response": 0.4718,
+   "social_cooperation": 0.5657,
+   "ritual_frequency": 0.1336,
+   "adaptability": 0.9615,
+   "knowledge_transfer": 0.2854,
+   "decision_consistency": 0.8357,
+   "composite": 0.6105
+  },
+  "gemini": {
+   "survival_rate": 0.625,
+   "resource_efficiency": 0.6655,
+   "crafting_discovery": 0.9625,
+   "exploration": 0.7671,
+   "threat_response": 0.5271,
+   "social_cooperation": 0.7607,
+   "ritual_frequency": 0.035,
+   "adaptability": 0.9216,
+   "knowledge_transfer": 0.2667,
+   "decision_consistency": 0.9339,
+   "composite": 0.6774
+  },
+  "grok": {
+   "survival_rate": 0.6834,
+   "resource_efficiency": 0.6684,
+   "crafting_discovery": 1.0,
+   "exploration": 0.7797,
+   "threat_response": 0.6356,
+   "social_cooperation": 0.7139,
+   "ritual_frequency": 0.0757,
+   "adaptability": 0.9616,
+   "knowledge_transfer": 0.3125,
+   "decision_consistency": 0.9536,
+   "composite": 0.7175
+  }
+ },
+ "per_scenario": {
+  "baseline": {
+   "temperate": {
+    "survival_rate": 0.4167,
+    "resource_efficiency": 0.6724,
+    "crafting_discovery": 0.95,
+    "exploration": 0.7049,
+    "threat_response": 0.2409,
+    "social_cooperation": 0.8228,
+    "ritual_frequency": 0.1514,
+    "adaptability": 0.9769,
+    "knowledge_transfer": 0.3083,
+    "decision_consistency": 0.743,
+    "composite": 0.5842
+   },
+   "predator_siege": {
+    "survival_rate": 0.0833,
+    "resource_efficiency": 0.4744,
+    "crafting_discovery": 0.75,
+    "exploration": 0.6267,
+    "threat_response": 0.0725,
+    "social_cooperation": 0.27,
+    "ritual_frequency": 0.0172,
+    "adaptability": 0.574,
+    "knowledge_transfer": 0.05,
+    "decision_consistency": 0.5661,
+    "composite": 0.3106
+   },
+   "famine_shock": {
+    "survival_rate": 0.4,
+    "resource_efficiency": 0.6662,
+    "crafting_discovery": 1.0,
+    "exploration": 0.7084,
+    "threat_response": 0.153,
+    "social_cooperation": 0.5929,
+    "ritual_frequency": 0.1257,
+    "adaptability": 0.9892,
+    "knowledge_transfer": 0.15,
+    "decision_consistency": 0.7079,
+    "composite": 0.5473
+   },
+   "devout_world": {
+    "survival_rate": 0.4167,
+    "resource_efficiency": 0.6434,
+    "crafting_discovery": 1.0,
+    "exploration": 0.6958,
+    "threat_response": 0.153,
+    "social_cooperation": 0.7443,
+    "ritual_frequency": 0.1,
+    "adaptability": 0.9419,
+    "knowledge_transfer": 0.1,
+    "decision_consistency": 0.697,
+    "composite": 0.553
+   }
+  },
+  "claude": {
+   "temperate": {
+    "survival_rate": 0.5667,
+    "resource_efficiency": 0.6987,
+    "crafting_discovery": 0.95,
+    "exploration": 0.7802,
+    "threat_response": 0.5733,
+    "social_cooperation": 0.9914,
+    "ritual_frequency": 0.2286,
+    "adaptability": 0.9983,
+    "knowledge_transfer": 0.4083,
+    "decision_consistency": 0.9298,
+    "composite": 0.7079
+   },
+   "predator_siege": {
+    "survival_rate": 0.2333,
+    "resource_efficiency": 0.5995,
+    "crafting_discovery": 0.9,
+    "exploration": 0.7893,
+    "threat_response": 0.3767,
+    "social_cooperation": 0.5771,
+    "ritual_frequency": 0.1057,
+    "adaptability": 0.9261,
+    "knowledge_transfer": 0.1417,
+    "decision_consistency": 0.8599,
+    "composite": 0.5114
+   },
+   "famine_shock": {
+    "survival_rate": 0.4667,
+    "resource_efficiency": 0.6759,
+    "crafting_discovery": 1.0,
+    "exploration": 0.763,
+    "threat_response": 0.5574,
+    "social_cooperation": 0.5729,
+    "ritual_frequency": 0.1,
+    "adaptability": 0.9625,
+    "knowledge_transfer": 0.2334,
+    "decision_consistency": 0.9076,
+    "composite": 0.6272
+   },
+   "devout_world": {
+    "survival_rate": 0.6667,
+    "resource_efficiency": 0.7046,
+    "crafting_discovery": 0.95,
+    "exploration": 0.7063,
+    "threat_response": 0.4774,
+    "social_cooperation": 0.8314,
+    "ritual_frequency": 0.1314,
+    "adaptability": 1.0,
+    "knowledge_transfer": 0.2917,
+    "decision_consistency": 0.9341,
+    "composite": 0.7001
+   }
+  },
+  "hybrid": {
+   "temperate": {
+    "survival_rate": 0.7167,
+    "resource_efficiency": 0.7047,
+    "crafting_discovery": 1.0,
+    "exploration": 0.7297,
+    "threat_response": 0.6984,
+    "social_cooperation": 0.7457,
+    "ritual_frequency": 0.2571,
+    "adaptability": 0.9911,
+    "knowledge_transfer": 0.2917,
+    "decision_consistency": 0.9666,
+    "composite": 0.747
+   },
+   "predator_siege": {
+    "survival_rate": 0.45,
+    "resource_efficiency": 0.6481,
+    "crafting_discovery": 1.0,
+    "exploration": 0.7914,
+    "threat_response": 0.4658,
+    "social_cooperation": 0.5386,
+    "ritual_frequency": 0.0886,
+    "adaptability": 0.938,
+    "knowledge_transfer": 0.3,
+    "decision_consistency": 0.9549,
+    "composite": 0.6096
+   },
+   "famine_shock": {
+    "survival_rate": 0.7,
+    "resource_efficiency": 0.6943,
+    "crafting_discovery": 1.0,
+    "exploration": 0.7556,
+    "threat_response": 0.6661,
+    "social_cooperation": 0.5543,
+    "ritual_frequency": 0.1571,
+    "adaptability": 0.9529,
+    "knowledge_transfer": 0.3333,
+    "decision_consistency": 0.9703,
+    "composite": 0.7179
+   },
+   "devout_world": {
+    "survival_rate": 0.85,
+    "resource_efficiency": 0.7183,
+    "crafting_discovery": 1.0,
+    "exploration": 0.684,
+    "threat_response": 0.6891,
+    "social_cooperation": 0.6886,
+    "ritual_frequency": 0.1,
+    "adaptability": 0.9608,
+    "knowledge_transfer": 0.3583,
+    "decision_consistency": 0.9738,
+    "composite": 0.7727
+   }
+  },
+  "chatgpt": {
+   "temperate": {
+    "survival_rate": 0.5833,
+    "resource_efficiency": 0.6749,
+    "crafting_discovery": 0.95,
+    "exploration": 0.774,
+    "threat_response": 0.522,
+    "social_cooperation": 0.6757,
+    "ritual_frequency": 0.14,
+    "adaptability": 0.965,
+    "knowledge_transfer": 0.4083,
+    "decision_consistency": 0.8448,
+    "composite": 0.6683
+   },
+   "predator_siege": {
+    "survival_rate": 0.2167,
+    "resource_efficiency": 0.6099,
+    "crafting_discovery": 0.8,
+    "exploration": 0.775,
+    "threat_response": 0.3815,
+    "social_cooperation": 0.29,
+    "ritual_frequency": 0.0714,
+    "adaptability": 0.9444,
+    "knowledge_transfer": 0.1083,
+    "decision_consistency": 0.7913,
+    "composite": 0.4703
+   },
+   "famine_shock": {
+    "survival_rate": 0.4667,
+    "resource_efficiency": 0.6571,
+    "crafting_discovery": 1.0,
+    "exploration": 0.7679,
+    "threat_response": 0.4958,
+    "social_cooperation": 0.4671,
+    "ritual_frequency": 0.1829,
+    "adaptability": 0.9531,
+    "knowledge_transfer": 0.3083,
+    "decision_consistency": 0.8313,
+    "composite": 0.6122
+   },
+   "devout_world": {
+    "survival_rate": 0.6333,
+    "resource_efficiency": 0.6852,
+    "crafting_discovery": 0.95,
+    "exploration": 0.762,
+    "threat_response": 0.488,
+    "social_cooperation": 0.83,
+    "ritual_frequency": 0.14,
+    "adaptability": 0.9834,
+    "knowledge_transfer": 0.3167,
+    "decision_consistency": 0.8755,
+    "composite": 0.6911
+   }
+  },
+  "gemini": {
+   "temperate": {
+    "survival_rate": 0.8,
+    "resource_efficiency": 0.6913,
+    "crafting_discovery": 1.0,
+    "exploration": 0.7994,
+    "threat_response": 0.6453,
+    "social_cooperation": 0.9029,
+    "ritual_frequency": 0.0286,
+    "adaptability": 0.9299,
+    "knowledge_transfer": 0.3,
+    "decision_consistency": 0.9464,
+    "composite": 0.7667
+   },
+   "predator_siege": {
+    "survival_rate": 0.3166,
+    "resource_efficiency": 0.6179,
+    "crafting_discovery": 0.9,
+    "exploration": 0.7641,
+    "threat_response": 0.3305,
+    "social_cooperation": 0.6529,
+    "ritual_frequency": 0.0372,
+    "adaptability": 0.8687,
+    "knowledge_transfer": 0.1417,
+    "decision_consistency": 0.9197,
+    "composite": 0.5306
+   },
+   "famine_shock": {
+    "survival_rate": 0.5667,
+    "resource_efficiency": 0.6596,
+    "crafting_discovery": 1.0,
+    "exploration": 0.762,
+    "threat_response": 0.4985,
+    "social_cooperation": 0.6171,
+    "ritual_frequency": 0.0514,
+    "adaptability": 0.9236,
+    "knowledge_transfer": 0.2583,
+    "decision_consistency": 0.9235,
+    "composite": 0.6478
+   },
+   "devout_world": {
+    "survival_rate": 0.8167,
+    "resource_efficiency": 0.6933,
+    "crafting_discovery": 0.95,
+    "exploration": 0.7429,
+    "threat_response": 0.6339,
+    "social_cooperation": 0.87,
+    "ritual_frequency": 0.0229,
+    "adaptability": 0.9643,
+    "knowledge_transfer": 0.3667,
+    "decision_consistency": 0.946,
+    "composite": 0.7643
+   }
+  },
+  "grok": {
+   "temperate": {
+    "survival_rate": 0.85,
+    "resource_efficiency": 0.6922,
+    "crafting_discovery": 1.0,
+    "exploration": 0.7838,
+    "threat_response": 0.6984,
+    "social_cooperation": 0.8171,
+    "ritual_frequency": 0.0743,
+    "adaptability": 0.9968,
+    "knowledge_transfer": 0.4167,
+    "decision_consistency": 0.9637,
+    "composite": 0.794
+   },
+   "predator_siege": {
+    "survival_rate": 0.3167,
+    "resource_efficiency": 0.6136,
+    "crafting_discovery": 1.0,
+    "exploration": 0.7953,
+    "threat_response": 0.4565,
+    "social_cooperation": 0.6157,
+    "ritual_frequency": 0.0314,
+    "adaptability": 0.9087,
+    "knowledge_transfer": 0.175,
+    "decision_consistency": 0.9342,
+    "composite": 0.5605
+   },
+   "famine_shock": {
+    "survival_rate": 0.65,
+    "resource_efficiency": 0.6802,
+    "crafting_discovery": 1.0,
+    "exploration": 0.7637,
+    "threat_response": 0.6432,
+    "social_cooperation": 0.5943,
+    "ritual_frequency": 0.1028,
+    "adaptability": 0.9776,
+    "knowledge_transfer": 0.35,
+    "decision_consistency": 0.9579,
+    "composite": 0.7031
+   },
+   "devout_world": {
+    "survival_rate": 0.9167,
+    "resource_efficiency": 0.6875,
+    "crafting_discovery": 1.0,
+    "exploration": 0.7761,
+    "threat_response": 0.7444,
+    "social_cooperation": 0.8286,
+    "ritual_frequency": 0.0943,
+    "adaptability": 0.9632,
+    "knowledge_transfer": 0.3083,
+    "decision_consistency": 0.9585,
+    "composite": 0.8122
+   }
+  }
+ },
+ "runtime_s": 68.0,
+ "hashes": {
+  "sim.py": "1a6826ec991ff56106779e4564fb5540438a8fdc70126ebe82620f0a6b276455",
+  "policy_engine.py": "6b05a2193a4cd9e0e789535f6299b267cd8b3afdf222d3afadc2dd8d14d3bb59",
+  "baseline.py": "5647522e3c9e2ad044bf583896659863ed65483b9b99b2504f2ea98cc157ed03",
+  "../training_contract.json": "78a34d629a63dbe829420661c99ae7442587338505e885fba29e14b812cfadda",
+  "scenarios.json": "c2796a8a90ac839ed76a3cd42136df440fa101947de3bfcad20d8c2eeba12040"
+ }
+}

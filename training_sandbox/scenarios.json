@@ -1,0 +1,7 @@
+{"seeds": [11, 23, 37, 41, 59],
+ "scenarios": [
+  {"id": "temperate", "agents": 12, "ticks": 700, "predators": 2, "food": 1.0, "water": 1.0, "p_bless": 0.4},
+  {"id": "predator_siege", "agents": 12, "ticks": 700, "predators": 5, "food": 1.0, "water": 1.0, "p_bless": 0.4},
+  {"id": "famine_shock", "agents": 12, "ticks": 700, "predators": 2, "food": 0.8, "water": 1.0, "shock": "famine", "regrow": 70, "p_bless": 0.4},
+  {"id": "devout_world", "agents": 12, "ticks": 700, "predators": 2, "food": 1.2, "water": 0.8, "p_bless": 0.75}
+ ]}

@@ -1,0 +1,113 @@
+[
+  {
+    "name": "gemini_vital_stabilizer",
+    "owner": "gemini",
+    "weight": 0.9,
+    "priority": 10,
+    "when": [
+      [
+        "u_water",
+        ">",
+        0.55
+      ],
+      [
+        "threat",
+        "<",
+        0.5
+      ]
+    ],
+    "delta": {
+      "drink": 0.16,
+      "eat": 0.08,
+      "explore": -0.06
+    }
+  },
+  {
+    "name": "gemini_material_gateway",
+    "owner": "gemini",
+    "weight": 0.8,
+    "priority": 7,
+    "when": [
+      [
+        "has_mats",
+        ">=",
+        1.0
+      ],
+      [
+        "stock_gap",
+        "<",
+        0.4
+      ],
+      [
+        "threat",
+        "<",
+        0.3
+      ]
+    ],
+    "delta": {
+      "craft": 0.14,
+      "build": 0.12,
+      "gather": -0.06
+    }
+  },
+  {
+    "name": "gemini_cautious_taming_guard",
+    "owner": "gemini",
+    "weight": 0.75,
+    "priority": 6,
+    "when": [
+      [
+        "herb_near",
+        ">=",
+        1.0
+      ],
+      [
+        "has_food",
+        ">=",
+        1.0
+      ],
+      [
+        "threat_mem",
+        "<",
+        0.5
+      ]
+    ],
+    "delta": {
+      "tame": 0.14,
+      "hunt": -0.06
+    }
+  },
+  {
+    "name": "gemini_devotion_and_kinship",
+    "owner": "gemini",
+    "weight": 0.7,
+    "priority": 5,
+    "when": [
+      [
+        "belief",
+        ">=",
+        0.5
+      ],
+      [
+        "has_offering",
+        ">=",
+        1.0
+      ],
+      [
+        "humans_near",
+        ">=",
+        1.0
+      ],
+      [
+        "threat",
+        "<",
+        0.2
+      ]
+    ],
+    "delta": {
+      "worship": 0.1,
+      "socialize": 0.1,
+      "explore": -0.04
+    }
+  }
+]

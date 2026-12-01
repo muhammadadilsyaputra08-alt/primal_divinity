@@ -1,0 +1,400 @@
+{"tick": 1, "agent": 0, "top3": [["gather", 1.231], ["socialize", 1.059], ["explore", 0.716]], "chosen": "gather", "conflicts": []}
+{"tick": 1, "agent": 1, "top3": [["gather", 1.275], ["socialize", 1.06], ["explore", 0.702]], "chosen": "gather", "conflicts": []}
+{"tick": 1, "agent": 2, "top3": [["gather", 1.283], ["socialize", 1.098], ["explore", 0.724]], "chosen": "gather", "conflicts": []}
+{"tick": 5, "agent": 0, "top3": [["gather", 1.217], ["socialize", 1.067], ["tame", 0.73]], "chosen": "gather", "conflicts": []}
+{"tick": 5, "agent": 1, "top3": [["gather", 1.265], ["explore", 0.732], ["socialize", 0.384]], "chosen": "gather", "conflicts": []}
+{"tick": 6, "agent": 2, "top3": [["gather", 1.269], ["socialize", 1.11], ["explore", 0.724]], "chosen": "gather", "conflicts": []}
+{"tick": 13, "agent": 0, "top3": [["gather", 1.13], ["socialize", 1.085], ["craft", 0.95]], "chosen": "gather", "conflicts": []}
+{"tick": 13, "agent": 1, "top3": [["gather", 1.177], ["craft", 1.05], ["explore", 0.732]], "chosen": "gather", "conflicts": []}
+{"tick": 14, "agent": 2, "top3": [["gather", 1.182], ["socialize", 1.127], ["craft", 1.05]], "chosen": "gather", "conflicts": []}
+{"tick": 21, "agent": 0, "top3": [["socialize", 1.103], ["craft", 0.95], ["gather", 0.845]], "chosen": "socialize", "conflicts": []}
+{"tick": 21, "agent": 1, "top3": [["craft", 1.05], ["gather", 0.892], ["explore", 0.687]], "chosen": "craft", "conflicts": []}
+{"tick": 22, "agent": 2, "top3": [["socialize", 1.145], ["craft", 1.05], ["gather", 0.897]], "chosen": "socialize", "conflicts": []}
+{"tick": 24, "agent": 2, "top3": [["craft", 1.05], ["gather", 0.825], ["explore", 0.709]], "chosen": "craft", "conflicts": []}
+{"tick": 25, "agent": 0, "top3": [["craft", 0.95], ["gather", 0.772], ["explore", 0.701]], "chosen": "craft", "conflicts": []}
+{"tick": 25, "agent": 1, "top3": [["gather", 1.189], ["explore", 0.732], ["drink", 0.483]], "chosen": "gather", "conflicts": []}
+{"tick": 28, "agent": 1, "top3": [["gather", 1.175], ["craft", 1.074], ["explore", 0.732]], "chosen": "gather", "conflicts": []}
+{"tick": 28, "agent": 2, "top3": [["gather", 1.195], ["explore", 0.754], ["drink", 0.501]], "chosen": "gather", "conflicts": []}
+{"tick": 29, "agent": 0, "top3": [["gather", 1.143], ["explore", 0.746], ["drink", 0.507]], "chosen": "gather", "conflicts": []}
+{"tick": 31, "agent": 1, "top3": [["craft", 1.074], ["gather", 0.891], ["explore", 0.687]], "chosen": "craft", "conflicts": []}
+{"tick": 35, "agent": 1, "top3": [["gather", 1.188], ["explore", 0.732], ["drink", 0.544]], "chosen": "gather", "conflicts": []}
+{"tick": 36, "agent": 0, "top3": [["craft", 0.973], ["gather", 0.844], ["tame", 0.73]], "chosen": "craft", "conflicts": []}
+{"tick": 36, "agent": 2, "top3": [["craft", 1.073], ["gather", 0.897], ["tame", 0.73]], "chosen": "craft", "conflicts": []}
+{"tick": 40, "agent": 0, "top3": [["gather", 0.766], ["drink", 0.574], ["eat", 0.505]], "chosen": "gather", "conflicts": []}
+{"tick": 40, "agent": 2, "top3": [["gather", 0.818], ["drink", 0.574], ["eat", 0.505]], "chosen": "gather", "conflicts": []}
+{"tick": 43, "agent": 0, "top3": [["drink", 0.591], ["eat", 0.519], ["craft", 0.496]], "chosen": "drink", "conflicts": []}
+{"tick": 43, "agent": 1, "top3": [["craft", 0.597], ["drink", 0.591], ["eat", 0.519]], "chosen": "craft", "conflicts": []}
+{"tick": 47, "agent": 1, "top3": [["gather", 0.812], ["drink", 0.615], ["eat", 0.538]], "chosen": "gather", "conflicts": []}
+{"tick": 48, "agent": 2, "top3": [["drink", 0.621], ["craft", 0.573], ["eat", 0.542]], "chosen": "drink", "conflicts": []}
+{"tick": 50, "agent": 1, "top3": [["drink", 0.632], ["craft", 0.613], ["eat", 0.552]], "chosen": "drink", "conflicts": []}
+{"tick": 52, "agent": 2, "top3": [["drink", 0.644], ["craft", 0.573], ["eat", 0.561]], "chosen": "drink", "conflicts": []}
+{"tick": 53, "agent": 0, "top3": [["eat", 0.565], ["craft", 0.496], ["gather", 0.396]], "chosen": "eat", "conflicts": []}
+{"tick": 55, "agent": 0, "top3": [["craft", 0.992], ["gather", 0.772], ["explore", 0.701]], "chosen": "craft", "conflicts": []}
+{"tick": 58, "agent": 1, "top3": [["drink", 0.678], ["craft", 0.613], ["eat", 0.588]], "chosen": "drink", "conflicts": []}
+{"tick": 59, "agent": 0, "top3": [["gather", 1.142], ["explore", 0.746], ["socialize", 0.415]], "chosen": "gather", "conflicts": []}
+{"tick": 62, "agent": 1, "top3": [["craft", 0.613], ["eat", 0.606], ["gather", 0.441]], "chosen": "craft", "conflicts": []}
+{"tick": 62, "agent": 2, "top3": [["drink", 0.701], ["eat", 0.606], ["craft", 0.573]], "chosen": "drink", "conflicts": []}
+{"tick": 63, "agent": 0, "top3": [["craft", 0.49], ["gather", 0.468], ["explore", 0.353]], "chosen": "craft", "conflicts": []}
+{"tick": 66, "agent": 1, "top3": [["gather", 0.811], ["eat", 0.624], ["explore", 0.383]], "chosen": "gather", "conflicts": []}
+{"tick": 67, "agent": 0, "top3": [["gather", 0.766], ["explore", 0.398], ["rest", 0.249]], "chosen": "gather", "conflicts": []}
+{"tick": 69, "agent": 1, "top3": [["eat", 0.638], ["craft", 0.604], ["gather", 0.513]], "chosen": "eat", "conflicts": []}
+{"tick": 69, "agent": 2, "top3": [["eat", 0.638], ["craft", 0.573], ["gather", 0.448]], "chosen": "eat", "conflicts": []}
+{"tick": 71, "agent": 1, "top3": [["craft", 0.604], ["gather", 0.441], ["rest", 0.398]], "chosen": "craft", "conflicts": []}
+{"tick": 71, "agent": 2, "top3": [["craft", 0.573], ["gather", 0.448], ["explore", 0.36]], "chosen": "craft", "conflicts": []}
+{"tick": 72, "agent": 0, "top3": [["craft", 0.484], ["gather", 0.468], ["explore", 0.353]], "chosen": "craft", "conflicts": []}
+{"tick": 75, "agent": 1, "top3": [["gather", 0.811], ["rest", 0.405], ["explore", 0.383]], "chosen": "gather", "conflicts": []}
+{"tick": 75, "agent": 2, "top3": [["gather", 0.819], ["explore", 0.405], ["rest", 0.342]], "chosen": "gather", "conflicts": []}
+{"tick": 76, "agent": 0, "top3": [["gather", 0.766], ["explore", 0.398], ["rest", 0.286]], "chosen": "gather", "conflicts": []}
+{"tick": 79, "agent": 1, "top3": [["craft", 0.596], ["gather", 0.513], ["rest", 0.433]], "chosen": "craft", "conflicts": []}
+{"tick": 80, "agent": 0, "top3": [["craft", 0.479], ["gather", 0.468], ["explore", 0.353]], "chosen": "craft", "conflicts": []}
+{"tick": 81, "agent": 2, "top3": [["craft", 0.57], ["gather", 0.521], ["rest", 0.374]], "chosen": "craft", "conflicts": []}
+{"tick": 83, "agent": 1, "top3": [["gather", 0.811], ["rest", 0.44], ["explore", 0.383]], "chosen": "gather", "conflicts": []}
+{"tick": 84, "agent": 0, "top3": [["gather", 0.766], ["explore", 0.398], ["rest", 0.321]], "chosen": "gather", "conflicts": []}
+{"tick": 85, "agent": 2, "top3": [["gather", 0.819], ["explore", 0.405], ["rest", 0.381]], "chosen": "gather", "conflicts": []}
+{"tick": 86, "agent": 1, "top3": [["craft", 0.59], ["gather", 0.513], ["rest", 0.465]], "chosen": "craft", "conflicts": []}
+{"tick": 88, "agent": 0, "top3": [["craft", 0.475], ["gather", 0.468], ["explore", 0.353]], "chosen": "craft", "conflicts": []}
+{"tick": 89, "agent": 2, "top3": [["craft", 0.567], ["gather", 0.521], ["rest", 0.408]], "chosen": "craft", "conflicts": []}
+{"tick": 90, "agent": 1, "top3": [["gather", 0.81], ["rest", 0.472], ["explore", 0.383]], "chosen": "gather", "conflicts": []}
+{"tick": 92, "agent": 0, "top3": [["gather", 0.766], ["explore", 0.398], ["rest", 0.355]], "chosen": "gather", "conflicts": []}
+{"tick": 93, "agent": 1, "top3": [["craft", 0.584], ["gather", 0.512], ["rest", 0.498]], "chosen": "craft", "conflicts": []}
+{"tick": 93, "agent": 2, "top3": [["gather", 0.818], ["rest", 0.415], ["explore", 0.405]], "chosen": "gather", "conflicts": []}
+{"tick": 95, "agent": 0, "top3": [["craft", 0.472], ["gather", 0.468], ["rest", 0.381]], "chosen": "craft", "conflicts": []}
+{"tick": 96, "agent": 2, "top3": [["craft", 0.565], ["gather", 0.521], ["rest", 0.441]], "chosen": "craft", "conflicts": []}
+{"tick": 97, "agent": 1, "top3": [["gather", 0.81], ["rest", 0.505], ["explore", 0.383]], "chosen": "gather", "conflicts": []}
+{"tick": 99, "agent": 0, "top3": [["gather", 0.766], ["explore", 0.398], ["drink", 0.396]], "chosen": "gather", "conflicts": []}
+{"tick": 100, "agent": 1, "top3": [["craft", 0.579], ["rest", 0.53], ["gather", 0.512]], "chosen": "craft", "conflicts": []}
+{"tick": 100, "agent": 2, "top3": [["gather", 0.818], ["rest", 0.448], ["explore", 0.405]], "chosen": "gather", "conflicts": []}
+{"tick": 103, "agent": 0, "top3": [["craft", 0.469], ["gather", 0.468], ["drink", 0.421]], "chosen": "craft", "conflicts": []}
+{"tick": 104, "agent": 1, "top3": [["gather", 0.81], ["rest", 0.537], ["explore", 0.383]], "chosen": "gather", "conflicts": []}
+{"tick": 104, "agent": 2, "top3": [["craft", 0.563], ["gather", 0.52], ["rest", 0.476]], "chosen": "craft", "conflicts": []}
+{"tick": 107, "agent": 0, "top3": [["gather", 0.766], ["drink", 0.447], ["rest", 0.421]], "chosen": "gather", "conflicts": []}
+{"tick": 107, "agent": 1, "top3": [["craft", 0.575], ["rest", 0.562], ["gather", 0.512]], "chosen": "craft", "conflicts": []}
+{"tick": 108, "agent": 2, "top3": [["gather", 0.818], ["rest", 0.482], ["explore", 0.405]], "chosen": "gather", "conflicts": []}
+{"tick": 111, "agent": 0, "top3": [["drink", 0.472], ["gather", 0.468], ["craft", 0.466]], "chosen": "drink", "conflicts": []}
+{"tick": 111, "agent": 1, "top3": [["gather", 0.81], ["rest", 0.568], ["drink", 0.416]], "chosen": "gather", "conflicts": []}
+{"tick": 111, "agent": 2, "top3": [["craft", 0.561], ["gather", 0.52], ["rest", 0.508]], "chosen": "craft", "conflicts": []}
+{"tick": 113, "agent": 0, "top3": [["craft", 0.466], ["rest", 0.452], ["gather", 0.395]], "chosen": "craft", "conflicts": []}
+{"tick": 114, "agent": 1, "top3": [["rest", 0.593], ["craft", 0.571], ["gather", 0.512]], "chosen": "rest", "conflicts": []}
+{"tick": 115, "agent": 2, "top3": [["gather", 0.818], ["rest", 0.515], ["explore", 0.405]], "chosen": "gather", "conflicts": []}
+{"tick": 117, "agent": 0, "top3": [["gather", 0.766], ["forage", 0.471], ["rest", 0.458]], "chosen": "gather", "conflicts": []}
+{"tick": 119, "agent": 2, "top3": [["craft", 0.56], ["rest", 0.542], ["gather", 0.52]], "chosen": "craft", "conflicts": []}
+{"tick": 120, "agent": 0, "top3": [["rest", 0.483], ["gather", 0.468], ["craft", 0.464]], "chosen": "rest", "conflicts": []}
+{"tick": 122, "agent": 1, "top3": [["craft", 1.067], ["gather", 0.816], ["explore", 0.686]], "chosen": "craft", "conflicts": []}
+{"tick": 123, "agent": 2, "top3": [["gather", 0.818], ["rest", 0.548], ["drink", 0.448]], "chosen": "gather", "conflicts": []}
+{"tick": 126, "agent": 1, "top3": [["gather", 1.186], ["explore", 0.731], ["socialize", 0.602]], "chosen": "gather", "conflicts": []}
+{"tick": 127, "agent": 2, "top3": [["rest", 0.575], ["craft", 0.559], ["gather", 0.52]], "chosen": "rest", "conflicts": []}
+{"tick": 128, "agent": 0, "top3": [["craft", 0.96], ["gather", 0.771], ["explore", 0.701]], "chosen": "craft", "conflicts": []}
+{"tick": 129, "agent": 1, "top3": [["craft", 1.064], ["gather", 0.888], ["explore", 0.686]], "chosen": "craft", "conflicts": []}
+{"tick": 132, "agent": 0, "top3": [["gather", 1.142], ["explore", 0.746], ["forage", 0.547]], "chosen": "gather", "conflicts": []}
+{"tick": 133, "agent": 1, "top3": [["gather", 1.186], ["explore", 0.731], ["socialize", 0.618]], "chosen": "gather", "conflicts": []}
+{"tick": 135, "agent": 2, "top3": [["craft", 1.055], ["gather", 0.823], ["explore", 0.708]], "chosen": "craft", "conflicts": []}
+{"tick": 136, "agent": 0, "top3": [["craft", 0.958], ["gather", 0.844], ["explore", 0.701]], "chosen": "craft", "conflicts": []}
+{"tick": 136, "agent": 1, "top3": [["drink", 0.57], ["craft", 0.566], ["gather", 0.512]], "chosen": "drink", "conflicts": []}
+{"tick": 138, "agent": 1, "top3": [["craft", 0.566], ["gather", 0.439], ["forage", 0.423]], "chosen": "craft", "conflicts": []}
+{"tick": 139, "agent": 2, "top3": [["gather", 1.194], ["explore", 0.753], ["drink", 0.546]], "chosen": "gather", "conflicts": []}
+{"tick": 140, "agent": 0, "top3": [["gather", 1.141], ["explore", 0.746], ["forage", 0.587]], "chosen": "gather", "conflicts": []}
+{"tick": 142, "agent": 1, "top3": [["gather", 0.81], ["forage", 0.534], ["explore", 0.383]], "chosen": "gather", "conflicts": []}
+{"tick": 143, "agent": 2, "top3": [["drink", 0.57], ["craft", 0.558], ["gather", 0.52]], "chosen": "drink", "conflicts": []}
+{"tick": 144, "agent": 0, "top3": [["forage", 0.517], ["gather", 0.468], ["craft", 0.461]], "chosen": "forage", "conflicts": []}
+{"tick": 145, "agent": 1, "top3": [["craft", 0.564], ["gather", 0.512], ["forage", 0.459]], "chosen": "craft", "conflicts": []}
+{"tick": 145, "agent": 2, "top3": [["craft", 1.054], ["gather", 0.823], ["explore", 0.708]], "chosen": "craft", "conflicts": []}
+{"tick": 149, "agent": 0, "top3": [["eat", 0.558], ["craft", 0.461], ["gather", 0.395]], "chosen": "eat", "conflicts": []}
+{"tick": 149, "agent": 1, "top3": [["gather", 0.81], ["forage", 0.569], ["explore", 0.383]], "chosen": "gather", "conflicts": []}
+{"tick": 149, "agent": 2, "top3": [["gather", 1.194], ["explore", 0.753], ["forage", 0.569]], "chosen": "gather", "conflicts": []}
+{"tick": 151, "agent": 0, "top3": [["craft", 0.461], ["gather", 0.395], ["explore", 0.353]], "chosen": "craft", "conflicts": []}
+{"tick": 152, "agent": 1, "top3": [["craft", 0.564], ["gather", 0.512], ["forage", 0.494]], "chosen": "craft", "conflicts": []}
+{"tick": 153, "agent": 2, "top3": [["craft", 0.557], ["gather", 0.52], ["forage", 0.499]], "chosen": "craft", "conflicts": []}
+{"tick": 155, "agent": 0, "top3": [["gather", 0.765], ["explore", 0.398], ["drink", 0.372]], "chosen": "gather", "conflicts": []}
+{"tick": 156, "agent": 1, "top3": [["gather", 0.81], ["forage", 0.603], ["rest", 0.41]], "chosen": "gather", "conflicts": []}
+{"tick": 157, "agent": 2, "top3": [["gather", 0.817], ["forage", 0.608], ["explore", 0.405]], "chosen": "gather", "conflicts": []}
+{"tick": 159, "agent": 0, "top3": [["gather", 0.467], ["craft", 0.459], ["drink", 0.398]], "chosen": "gather", "conflicts": []}
+{"tick": 159, "agent": 1, "top3": [["craft", 0.562], ["forage", 0.528], ["gather", 0.512]], "chosen": "craft", "conflicts": []}
+{"tick": 160, "agent": 2, "top3": [["craft", 0.556], ["forage", 0.533], ["gather", 0.52]], "chosen": "craft", "conflicts": []}
+{"tick": 163, "agent": 1, "top3": [["gather", 0.81], ["forage", 0.638], ["rest", 0.443]], "chosen": "gather", "conflicts": []}
+{"tick": 164, "agent": 2, "top3": [["gather", 0.817], ["forage", 0.643], ["explore", 0.405]], "chosen": "gather", "conflicts": []}
+{"tick": 165, "agent": 0, "top3": [["craft", 0.571], ["drink", 0.437], ["explore", 0.353]], "chosen": "craft", "conflicts": []}
+{"tick": 166, "agent": 1, "top3": [["forage", 0.562], ["craft", 0.561], ["gather", 0.512]], "chosen": "forage", "conflicts": []}
+{"tick": 168, "agent": 2, "top3": [["craft", 0.555], ["forage", 0.537], ["gather", 0.521]], "chosen": "craft", "conflicts": []}
+{"tick": 169, "agent": 0, "top3": [["rest", 0.789], ["craft", 0.531], ["drink", 0.462]], "chosen": "rest", "conflicts": []}
+{"tick": 170, "agent": 1, "top3": [["rest", 0.976], ["forage", 0.654], ["craft", 0.561]], "chosen": "rest", "conflicts": []}
+{"tick": 172, "agent": 2, "top3": [["rest", 0.867], ["gather", 0.819], ["forage", 0.647]], "chosen": "rest", "conflicts": [{"action": "hunt", "strategy": "safety_first", "plugins": ["grok_night_shelter", "grok_hunt_opportunity"]}]}
+{"tick": 177, "agent": 0, "top3": [["craft", 0.954], ["gather", 0.77], ["explore", 0.587]], "chosen": "craft", "conflicts": [{"action": "explore", "strategy": "safety_first", "plugins": ["grok_night_shelter", "grok_civilization_push"]}]}
+{"tick": 178, "agent": 1, "top3": [["forage", 0.62], ["rest", 0.573], ["craft", 0.561]], "chosen": "forage", "conflicts": []}
+{"tick": 180, "agent": 2, "top3": [["gather", 0.819], ["forage", 0.72], ["rest", 0.439]], "chosen": "gather", "conflicts": []}
+{"tick": 181, "agent": 0, "top3": [["gather", 1.141], ["explore", 0.632], ["drink", 0.535]], "chosen": "gather", "conflicts": [{"action": "explore", "strategy": "safety_first", "plugins": ["grok_night_shelter", "grok_resource_scarcity", "grok_civilization_push"]}]}
+{"tick": 183, "agent": 1, "top3": [["eat", 0.655], ["craft", 0.561], ["rest", 0.514]], "chosen": "eat", "conflicts": []}
+{"tick": 183, "agent": 2, "top3": [["forage", 0.644], ["craft", 0.555], ["gather", 0.521]], "chosen": "forage", "conflicts": []}
+{"tick": 185, "agent": 1, "top3": [["craft", 1.057], ["gather", 0.815], ["explore", 0.572]], "chosen": "craft", "conflicts": [{"action": "explore", "strategy": "safety_first", "plugins": ["grok_night_shelter", "grok_civilization_push"]}]}
+{"tick": 186, "agent": 0, "top3": [["drink", 0.565], ["craft", 0.48], ["gather", 0.467]], "chosen": "drink", "conflicts": []}
+{"tick": 188, "agent": 2, "top3": [["forage", 0.74], ["craft", 0.555], ["gather", 0.448]], "chosen": "forage", "conflicts": []}
+{"tick": 189, "agent": 1, "top3": [["gather", 1.186], ["explore", 0.617], ["rest", 0.53]], "chosen": "gather", "conflicts": [{"action": "explore", "strategy": "safety_first", "plugins": ["grok_night_shelter", "grok_resource_scarcity", "grok_civilization_push"]}]}
+{"tick": 190, "agent": 2, "top3": [["eat", 0.686], ["craft", 0.555], ["gather", 0.448]], "chosen": "eat", "conflicts": []}
+{"tick": 192, "agent": 0, "top3": [["craft", 0.976], ["gather", 0.77], ["tame", 0.73]], "chosen": "craft", "conflicts": [{"action": "explore", "strategy": "safety_first", "plugins": ["grok_night_shelter", "grok_civilization_push"]}]}
+{"tick": 192, "agent": 2, "top3": [["craft", 1.051], ["gather", 0.824], ["explore", 0.594]], "chosen": "craft", "conflicts": [{"action": "explore", "strategy": "safety_first", "plugins": ["grok_night_shelter", "grok_civilization_push"]}]}
+{"tick": 195, "agent": 1, "top3": [["craft", 1.055], ["gather", 0.887], ["rest", 0.578]], "chosen": "craft", "conflicts": [{"action": "explore", "strategy": "safety_first", "plugins": ["grok_night_shelter", "grok_civilization_push"]}]}
+{"tick": 196, "agent": 0, "top3": [["gather", 1.141], ["tame", 0.73], ["explore", 0.632]], "chosen": "gather", "conflicts": [{"action": "explore", "strategy": "safety_first", "plugins": ["grok_night_shelter", "grok_resource_scarcity", "grok_civilization_push"]}]}
+{"tick": 196, "agent": 2, "top3": [["gather", 1.195], ["explore", 0.639], ["socialize", 0.482]], "chosen": "gather", "conflicts": [{"action": "explore", "strategy": "safety_first", "plugins": ["grok_night_shelter", "grok_resource_scarcity", "grok_civilization_push"]}]}
+{"tick": 199, "agent": 0, "top3": [["craft", 0.972], ["gather", 0.843], ["explore", 0.587]], "chosen": "craft", "conflicts": [{"action": "explore", "strategy": "safety_first", "plugins": ["grok_night_shelter", "grok_civilization_push"]}]}
+{"tick": 199, "agent": 1, "top3": [["gather", 1.185], ["explore", 0.617], ["rest", 0.589]], "chosen": "gather", "conflicts": [{"action": "explore", "strategy": "safety_first", "plugins": ["grok_night_shelter", "grok_resource_scarcity", "grok_civilization_push"]}]}
+{"tick": 200, "agent": 2, "top3": [["craft", 1.05], ["gather", 0.897], ["explore", 0.594]], "chosen": "craft", "conflicts": [{"action": "explore", "strategy": "safety_first", "plugins": ["grok_night_shelter", "grok_civilization_push"]}]}
+{"tick": 203, "agent": 0, "top3": [["gather", 1.141], ["tame", 0.73], ["explore", 0.632]], "chosen": "gather", "conflicts": [{"action": "explore", "strategy": "safety_first", "plugins": ["grok_night_shelter", "grok_resource_scarcity", "grok_civilization_push"]}]}
+{"tick": 204, "agent": 1, "top3": [["craft", 1.054], ["gather", 0.887], ["tame", 0.73]], "chosen": "craft", "conflicts": [{"action": "explore", "strategy": "safety_first", "plugins": ["grok_night_shelter", "grok_civilization_push"]}]}
+{"tick": 204, "agent": 2, "top3": [["gather", 1.194], ["explore", 0.639], ["rest", 0.506]], "chosen": "gather", "conflicts": [{"action": "explore", "strategy": "safety_first", "plugins": ["grok_night_shelter", "grok_resource_scarcity", "grok_civilization_push"]}]}
+{"tick": 207, "agent": 0, "top3": [["craft", 0.968], ["gather", 0.844], ["tame", 0.73]], "chosen": "craft", "conflicts": [{"action": "explore", "strategy": "safety_first", "plugins": ["grok_night_shelter", "grok_civilization_push"]}]}
+{"tick": 207, "agent": 2, "top3": [["craft", 1.05], ["gather", 0.896], ["explore", 0.594]], "chosen": "craft", "conflicts": [{"action": "explore", "strategy": "safety_first", "plugins": ["grok_night_shelter", "grok_civilization_push"]}]}
+{"tick": 208, "agent": 1, "top3": [["gather", 1.185], ["tame", 0.73], ["rest", 0.643]], "chosen": "gather", "conflicts": [{"action": "explore", "strategy": "safety_first", "plugins": ["grok_night_shelter", "grok_resource_scarcity", "grok_civilization_push"]}]}
+{"tick": 211, "agent": 0, "top3": [["gather", 1.142], ["explore", 0.632], ["rest", 0.489]], "chosen": "gather", "conflicts": [{"action": "explore", "strategy": "safety_first", "plugins": ["grok_night_shelter", "grok_resource_scarcity", "grok_civilization_push"]}]}
+{"tick": 211, "agent": 1, "top3": [["rest", 0.681], ["drink", 0.567], ["craft", 0.557]], "chosen": "rest", "conflicts": []}
+{"tick": 211, "agent": 2, "top3": [["gather", 1.194], ["explore", 0.639], ["rest", 0.557]], "chosen": "gather", "conflicts": [{"action": "explore", "strategy": "safety_first", "plugins": ["grok_night_shelter", "grok_resource_scarcity", "grok_civilization_push"]}]}
+{"tick": 215, "agent": 0, "top3": [["craft", 0.965], ["gather", 0.844], ["explore", 0.587]], "chosen": "craft", "conflicts": [{"action": "explore", "strategy": "safety_first", "plugins": ["grok_night_shelter", "grok_civilization_push"]}]}
+{"tick": 216, "agent": 2, "top3": [["craft", 1.05], ["gather", 0.896], ["rest", 0.602]], "chosen": "craft", "conflicts": [{"action": "explore", "strategy": "safety_first", "plugins": ["grok_night_shelter", "grok_civilization_push"]}]}
+{"tick": 219, "agent": 0, "top3": [["gather", 1.142], ["explore", 0.632], ["rest", 0.54]], "chosen": "gather", "conflicts": [{"action": "explore", "strategy": "safety_first", "plugins": ["grok_night_shelter", "grok_resource_scarcity", "grok_civilization_push"]}]}
+{"tick": 219, "agent": 1, "top3": [["drink", 0.614], ["craft", 0.557], ["gather", 0.439]], "chosen": "drink", "conflicts": []}
+{"tick": 220, "agent": 2, "top3": [["gather", 0.818], ["rest", 0.612], ["drink", 0.579]], "chosen": "gather", "conflicts": []}
+{"tick": 222, "agent": 0, "top3": [["craft", 0.963], ["gather", 0.844], ["tame", 0.73]], "chosen": "craft", "conflicts": [{"action": "explore", "strategy": "safety_first", "plugins": ["grok_night_shelter", "grok_civilization_push"]}]}
+{"tick": 222, "agent": 1, "top3": [["craft", 1.053], ["gather", 0.815], ["tame", 0.73]], "chosen": "craft", "conflicts": [{"action": "explore", "strategy": "safety_first", "plugins": ["grok_night_shelter", "grok_civilization_push"]}]}
+{"tick": 225, "agent": 2, "top3": [["rest", 0.656], ["drink", 0.608], ["craft", 0.553]], "chosen": "rest", "conflicts": []}
+{"tick": 226, "agent": 0, "top3": [["gather", 1.141], ["tame", 0.73], ["explore", 0.632]], "chosen": "gather", "conflicts": [{"action": "explore", "strategy": "safety_first", "plugins": ["grok_night_shelter", "grok_resource_scarcity", "grok_civilization_push"]}]}
+{"tick": 226, "agent": 1, "top3": [["gather", 1.185], ["tame", 0.73], ["explore", 0.617]], "chosen": "gather", "conflicts": [{"action": "explore", "strategy": "safety_first", "plugins": ["grok_night_shelter", "grok_resource_scarcity", "grok_civilization_push"]}]}
+{"tick": 229, "agent": 1, "top3": [["craft", 1.052], ["gather", 0.887], ["tame", 0.73]], "chosen": "craft", "conflicts": [{"action": "explore", "strategy": "safety_first", "plugins": ["grok_night_shelter", "grok_civilization_push"]}]}
+{"tick": 230, "agent": 0, "top3": [["craft", 0.96], ["gather", 0.844], ["tame", 0.73]], "chosen": "craft", "conflicts": [{"action": "explore", "strategy": "safety_first", "plugins": ["grok_night_shelter", "grok_civilization_push"]}]}
+{"tick": 233, "agent": 1, "top3": [["gather", 1.185], ["tame", 0.73], ["explore", 0.617]], "chosen": "gather", "conflicts": [{"action": "explore", "strategy": "safety_first", "plugins": ["grok_night_shelter", "grok_resource_scarcity", "grok_civilization_push"]}]}
+{"tick": 233, "agent": 2, "top3": [["drink", 0.655], ["craft", 0.553], ["gather", 0.447]], "chosen": "drink", "conflicts": []}
+{"tick": 234, "agent": 0, "top3": [["gather", 1.141], ["tame", 0.73], ["rest", 0.639]], "chosen": "gather", "conflicts": [{"action": "explore", "strategy": "safety_first", "plugins": ["grok_night_shelter", "grok_resource_scarcity", "grok_civilization_push"]}]}
+{"tick": 237, "agent": 0, "top3": [["rest", 0.676], ["eat", 0.524], ["gather", 0.467]], "chosen": "rest", "conflicts": []}
+{"tick": 237, "agent": 1, "top3": [["craft", 1.052], ["gather", 0.887], ["tame", 0.73]], "chosen": "craft", "conflicts": [{"action": "explore", "strategy": "safety_first", "plugins": ["grok_night_shelter", "grok_civilization_push"]}]}
+{"tick": 239, "agent": 2, "top3": [["craft", 1.049], ["gather", 0.823], ["explore", 0.594]], "chosen": "craft", "conflicts": [{"action": "explore", "strategy": "safety_first", "plugins": ["grok_night_shelter", "grok_civilization_push"]}]}
+{"tick": 241, "agent": 1, "top3": [["gather", 1.185], ["explore", 0.731], ["socialize", 0.544]], "chosen": "gather", "conflicts": []}
+{"tick": 243, "agent": 2, "top3": [["gather", 1.194], ["explore", 0.753], ["tame", 0.73]], "chosen": "gather", "conflicts": []}
+{"tick": 245, "agent": 0, "top3": [["eat", 0.561], ["craft", 0.462], ["drink", 0.445]], "chosen": "eat", "conflicts": []}
+{"tick": 245, "agent": 1, "top3": [["craft", 1.051], ["gather", 0.887], ["explore", 0.686]], "chosen": "craft", "conflicts": []}
+{"tick": 246, "agent": 2, "top3": [["craft", 1.049], ["gather", 0.896], ["explore", 0.708]], "chosen": "craft", "conflicts": []}
+{"tick": 247, "agent": 0, "top3": [["craft", 0.958], ["gather", 0.771], ["explore", 0.701]], "chosen": "craft", "conflicts": []}
+{"tick": 249, "agent": 1, "top3": [["gather", 1.185], ["explore", 0.731], ["socialize", 0.562]], "chosen": "gather", "conflicts": []}
+{"tick": 250, "agent": 2, "top3": [["gather", 1.194], ["explore", 0.753], ["socialize", 0.602]], "chosen": "gather", "conflicts": []}
+{"tick": 251, "agent": 0, "top3": [["gather", 1.141], ["explore", 0.746], ["drink", 0.483]], "chosen": "gather", "conflicts": []}
+{"tick": 252, "agent": 1, "top3": [["craft", 1.051], ["gather", 0.887], ["explore", 0.686]], "chosen": "craft", "conflicts": []}
+{"tick": 254, "agent": 2, "top3": [["craft", 1.049], ["gather", 0.896], ["explore", 0.708]], "chosen": "craft", "conflicts": []}
+{"tick": 255, "agent": 0, "top3": [["craft", 0.957], ["gather", 0.843], ["explore", 0.701]], "chosen": "craft", "conflicts": []}
+{"tick": 256, "agent": 1, "top3": [["gather", 1.185], ["explore", 0.731], ["socialize", 0.577]], "chosen": "gather", "conflicts": []}
+{"tick": 258, "agent": 2, "top3": [["gather", 1.193], ["explore", 0.753], ["tame", 0.73]], "chosen": "gather", "conflicts": []}
+{"tick": 259, "agent": 0, "top3": [["gather", 1.141], ["explore", 0.746], ["drink", 0.532]], "chosen": "gather", "conflicts": []}
+{"tick": 259, "agent": 1, "top3": [["craft", 1.05], ["gather", 0.887], ["explore", 0.686]], "chosen": "craft", "conflicts": []}
+{"tick": 261, "agent": 2, "top3": [["craft", 1.049], ["gather", 0.896], ["explore", 0.708]], "chosen": "craft", "conflicts": []}
+{"tick": 262, "agent": 0, "top3": [["craft", 0.955], ["gather", 0.843], ["explore", 0.701]], "chosen": "craft", "conflicts": []}
+{"tick": 263, "agent": 1, "top3": [["gather", 1.185], ["explore", 0.731], ["socialize", 0.593]], "chosen": "gather", "conflicts": []}
+{"tick": 265, "agent": 2, "top3": [["gather", 1.194], ["explore", 0.753], ["socialize", 0.635]], "chosen": "gather", "conflicts": []}
+{"tick": 266, "agent": 0, "top3": [["gather", 0.765], ["drink", 0.574], ["explore", 0.398]], "chosen": "gather", "conflicts": []}
+{"tick": 266, "agent": 1, "top3": [["craft", 1.05], ["gather", 0.887], ["explore", 0.686]], "chosen": "craft", "conflicts": []}
+{"tick": 269, "agent": 2, "top3": [["craft", 0.553], ["eat", 0.545], ["gather", 0.52]], "chosen": "craft", "conflicts": []}
+{"tick": 270, "agent": 0, "top3": [["drink", 0.597], ["gather", 0.467], ["craft", 0.458]], "chosen": "drink", "conflicts": []}
+{"tick": 270, "agent": 1, "top3": [["gather", 0.809], ["eat", 0.55], ["drink", 0.416]], "chosen": "gather", "conflicts": []}
+{"tick": 272, "agent": 0, "top3": [["craft", 0.954], ["gather", 0.771], ["explore", 0.701]], "chosen": "craft", "conflicts": []}
+{"tick": 273, "agent": 1, "top3": [["eat", 0.563], ["craft", 0.554], ["gather", 0.511]], "chosen": "eat", "conflicts": []}
+{"tick": 273, "agent": 2, "top3": [["gather", 0.817], ["eat", 0.563], ["explore", 0.405]], "chosen": "gather", "conflicts": []}
+{"tick": 275, "agent": 1, "top3": [["craft", 1.05], ["gather", 0.815], ["explore", 0.686]], "chosen": "craft", "conflicts": []}
+{"tick": 276, "agent": 0, "top3": [["gather", 1.141], ["explore", 0.746], ["socialize", 0.38]], "chosen": "gather", "conflicts": []}
+{"tick": 276, "agent": 2, "top3": [["eat", 0.577], ["craft", 0.552], ["gather", 0.52]], "chosen": "eat", "conflicts": []}
+{"tick": 278, "agent": 2, "top3": [["craft", 1.048], ["gather", 0.823], ["explore", 0.708]], "chosen": "craft", "conflicts": []}
+{"tick": 279, "agent": 1, "top3": [["gather", 1.185], ["explore", 0.731], ["socialize", 0.629]], "chosen": "gather", "conflicts": []}
+{"tick": 280, "agent": 0, "top3": [["craft", 0.954], ["gather", 0.843], ["explore", 0.701]], "chosen": "craft", "conflicts": []}
+{"tick": 282, "agent": 2, "top3": [["gather", 1.193], ["explore", 0.753], ["socialize", 0.673]], "chosen": "gather", "conflicts": []}
+{"tick": 283, "agent": 1, "top3": [["craft", 0.553], ["gather", 0.511], ["drink", 0.497]], "chosen": "craft", "conflicts": []}
+{"tick": 284, "agent": 0, "top3": [["gather", 1.141], ["explore", 0.746], ["socialize", 0.397]], "chosen": "gather", "conflicts": []}
+{"tick": 285, "agent": 2, "top3": [["craft", 1.048], ["gather", 0.896], ["explore", 0.708]], "chosen": "craft", "conflicts": []}
+{"tick": 287, "agent": 0, "top3": [["craft", 0.953], ["gather", 0.843], ["explore", 0.701]], "chosen": "craft", "conflicts": []}
+{"tick": 287, "agent": 1, "top3": [["gather", 0.809], ["drink", 0.522], ["explore", 0.383]], "chosen": "gather", "conflicts": []}
+{"tick": 289, "agent": 2, "top3": [["gather", 1.193], ["explore", 0.753], ["socialize", 0.689]], "chosen": "gather", "conflicts": []}
+{"tick": 290, "agent": 1, "top3": [["craft", 0.553], ["drink", 0.54], ["gather", 0.511]], "chosen": "craft", "conflicts": []}
+{"tick": 291, "agent": 0, "top3": [["gather", 1.141], ["explore", 0.746], ["socialize", 0.413]], "chosen": "gather", "conflicts": []}
+{"tick": 293, "agent": 2, "top3": [["craft", 1.048], ["gather", 0.896], ["explore", 0.708]], "chosen": "craft", "conflicts": []}
+{"tick": 294, "agent": 1, "top3": [["gather", 0.809], ["drink", 0.564], ["explore", 0.383]], "chosen": "gather", "conflicts": []}
+{"tick": 295, "agent": 0, "top3": [["craft", 0.952], ["gather", 0.843], ["explore", 0.701]], "chosen": "craft", "conflicts": []}
+{"tick": 297, "agent": 2, "top3": [["gather", 1.193], ["explore", 0.753], ["socialize", 0.706]], "chosen": "gather", "conflicts": []}
+{"tick": 298, "agent": 1, "top3": [["drink", 0.588], ["craft", 0.553], ["gather", 0.511]], "chosen": "drink", "conflicts": []}
+{"tick": 299, "agent": 0, "top3": [["gather", 1.141], ["explore", 0.746], ["socialize", 0.431]], "chosen": "gather", "conflicts": []}
+{"tick": 300, "agent": 1, "top3": [["craft", 0.553], ["gather", 0.439], ["rest", 0.397]], "chosen": "craft", "conflicts": []}
+{"tick": 300, "agent": 2, "top3": [["craft", 0.552], ["gather", 0.52], ["drink", 0.497]], "chosen": "craft", "conflicts": []}
+{"tick": 303, "agent": 0, "top3": [["craft", 0.951], ["gather", 0.843], ["explore", 0.701]], "chosen": "craft", "conflicts": []}
+{"tick": 304, "agent": 1, "top3": [["gather", 0.809], ["rest", 0.404], ["socialize", 0.404]], "chosen": "gather", "conflicts": []}
+{"tick": 304, "agent": 2, "top3": [["gather", 0.817], ["drink", 0.522], ["socialize", 0.442]], "chosen": "gather", "conflicts": []}
+{"tick": 307, "agent": 0, "top3": [["gather", 1.141], ["explore", 0.746], ["forage", 0.46]], "chosen": "gather", "conflicts": []}
+{"tick": 307, "agent": 2, "top3": [["craft", 0.552], ["drink", 0.54], ["gather", 0.52]], "chosen": "craft", "conflicts": []}
+{"tick": 308, "agent": 1, "top3": [["craft", 0.553], ["gather", 0.511], ["rest", 0.432]], "chosen": "craft", "conflicts": []}
+{"tick": 310, "agent": 0, "top3": [["gather", 0.467], ["craft", 0.455], ["forage", 0.386]], "chosen": "gather", "conflicts": []}
+{"tick": 311, "agent": 2, "top3": [["gather", 0.817], ["drink", 0.564], ["socialize", 0.457]], "chosen": "gather", "conflicts": []}
+{"tick": 312, "agent": 1, "top3": [["gather", 0.809], ["rest", 0.439], ["socialize", 0.422]], "chosen": "gather", "conflicts": []}
+{"tick": 314, "agent": 0, "top3": [["craft", 0.567], ["forage", 0.406], ["drink", 0.377]], "chosen": "craft", "conflicts": []}
+{"tick": 315, "agent": 2, "top3": [["drink", 0.588], ["craft", 0.552], ["gather", 0.52]], "chosen": "drink", "conflicts": []}
+{"tick": 316, "agent": 1, "top3": [["craft", 0.552], ["gather", 0.511], ["rest", 0.466]], "chosen": "craft", "conflicts": []}
+{"tick": 317, "agent": 2, "top3": [["craft", 0.552], ["socialize", 0.471], ["gather", 0.447]], "chosen": "craft", "conflicts": []}
+{"tick": 318, "agent": 0, "top3": [["craft", 0.527], ["forage", 0.426], ["drink", 0.403]], "chosen": "craft", "conflicts": []}
+{"tick": 320, "agent": 1, "top3": [["gather", 0.809], ["rest", 0.473], ["socialize", 0.44]], "chosen": "gather", "conflicts": []}
+{"tick": 321, "agent": 2, "top3": [["gather", 0.817], ["socialize", 0.48], ["rest", 0.409]], "chosen": "gather", "conflicts": []}
+{"tick": 322, "agent": 0, "top3": [["gather", 0.765], ["forage", 0.537], ["drink", 0.429]], "chosen": "gather", "conflicts": []}
+{"tick": 324, "agent": 1, "top3": [["craft", 0.552], ["gather", 0.511], ["rest", 0.501]], "chosen": "craft", "conflicts": []}
+{"tick": 325, "agent": 2, "top3": [["craft", 0.552], ["gather", 0.519], ["socialize", 0.489]], "chosen": "craft", "conflicts": []}
+{"tick": 326, "agent": 0, "top3": [["gather", 0.468], ["forage", 0.467], ["drink", 0.454]], "chosen": "gather", "conflicts": []}
+{"tick": 328, "agent": 1, "top3": [["gather", 0.809], ["rest", 0.507], ["socialize", 0.458]], "chosen": "gather", "conflicts": []}
+{"tick": 329, "agent": 2, "top3": [["gather", 0.817], ["socialize", 0.498], ["rest", 0.444]], "chosen": "gather", "conflicts": []}
+{"tick": 330, "agent": 0, "top3": [["craft", 0.566], ["forage", 0.487], ["drink", 0.479]], "chosen": "craft", "conflicts": []}
+{"tick": 332, "agent": 1, "top3": [["craft", 0.552], ["rest", 0.534], ["gather", 0.511]], "chosen": "craft", "conflicts": []}
+{"tick": 333, "agent": 2, "top3": [["craft", 0.552], ["gather", 0.519], ["socialize", 0.506]], "chosen": "craft", "conflicts": []}
+{"tick": 334, "agent": 0, "top3": [["craft", 0.526], ["forage", 0.506], ["drink", 0.504]], "chosen": "craft", "conflicts": []}
+{"tick": 336, "agent": 1, "top3": [["gather", 0.809], ["rest", 0.541], ["socialize", 0.475]], "chosen": "gather", "conflicts": []}
+{"tick": 337, "agent": 2, "top3": [["gather", 0.817], ["socialize", 0.515], ["rest", 0.478]], "chosen": "gather", "conflicts": []}
+{"tick": 338, "agent": 0, "top3": [["gather", 0.765], ["forage", 0.616], ["drink", 0.528]], "chosen": "gather", "conflicts": []}
+{"tick": 340, "agent": 1, "top3": [["socialize", 0.589], ["rest", 0.568], ["craft", 0.552]], "chosen": "socialize", "conflicts": []}
+{"tick": 341, "agent": 2, "top3": [["socialize", 0.629], ["craft", 0.552], ["gather", 0.519]], "chosen": "socialize", "conflicts": []}
+{"tick": 342, "agent": 0, "top3": [["drink", 0.553], ["forage", 0.546], ["gather", 0.467]], "chosen": "drink", "conflicts": []}
+{"tick": 342, "agent": 1, "top3": [["rest", 0.571], ["craft", 0.552], ["gather", 0.438]], "chosen": "rest", "conflicts": []}
+{"tick": 343, "agent": 2, "top3": [["craft", 0.552], ["rest", 0.509], ["gather", 0.447]], "chosen": "craft", "conflicts": []}
+{"tick": 344, "agent": 0, "top3": [["forage", 0.555], ["craft", 0.453], ["gather", 0.395]], "chosen": "forage", "conflicts": []}
+{"tick": 347, "agent": 2, "top3": [["gather", 0.817], ["rest", 0.516], ["forage", 0.506]], "chosen": "gather", "conflicts": []}
+{"tick": 349, "agent": 0, "top3": [["eat", 0.601], ["craft", 0.453], ["gather", 0.395]], "chosen": "eat", "conflicts": []}
+{"tick": 350, "agent": 1, "top3": [["craft", 1.048], ["gather", 0.814], ["explore", 0.686]], "chosen": "craft", "conflicts": []}
+{"tick": 350, "agent": 2, "top3": [["craft", 0.552], ["rest", 0.541], ["gather", 0.519]], "chosen": "craft", "conflicts": []}
+{"tick": 351, "agent": 0, "top3": [["craft", 0.453], ["gather", 0.395], ["rest", 0.383]], "chosen": "craft", "conflicts": []}
+{"tick": 354, "agent": 1, "top3": [["gather", 1.185], ["explore", 0.731], ["forage", 0.556]], "chosen": "gather", "conflicts": []}
+{"tick": 354, "agent": 2, "top3": [["gather", 0.817], ["rest", 0.548], ["forage", 0.541]], "chosen": "gather", "conflicts": []}
+{"tick": 355, "agent": 0, "top3": [["gather", 0.765], ["explore", 0.398], ["rest", 0.39]], "chosen": "gather", "conflicts": []}
+{"tick": 357, "agent": 1, "top3": [["craft", 1.048], ["gather", 0.887], ["explore", 0.686]], "chosen": "craft", "conflicts": []}
+{"tick": 358, "agent": 2, "top3": [["rest", 0.574], ["craft", 0.552], ["gather", 0.519]], "chosen": "rest", "conflicts": []}
+{"tick": 359, "agent": 0, "top3": [["gather", 0.467], ["craft", 0.453], ["rest", 0.417]], "chosen": "gather", "conflicts": []}
+{"tick": 361, "agent": 1, "top3": [["gather", 1.185], ["explore", 0.731], ["forage", 0.591]], "chosen": "gather", "conflicts": []}
+{"tick": 364, "agent": 0, "top3": [["craft", 0.565], ["rest", 0.446], ["tame", 0.365]], "chosen": "craft", "conflicts": []}
+{"tick": 364, "agent": 1, "top3": [["craft", 0.552], ["drink", 0.518], ["forage", 0.516]], "chosen": "craft", "conflicts": []}
+{"tick": 366, "agent": 2, "top3": [["craft", 0.552], ["forage", 0.511], ["gather", 0.447]], "chosen": "craft", "conflicts": []}
+{"tick": 368, "agent": 0, "top3": [["craft", 0.525], ["rest", 0.452], ["gather", 0.394]], "chosen": "craft", "conflicts": []}
+{"tick": 368, "agent": 1, "top3": [["gather", 0.809], ["forage", 0.625], ["drink", 0.542]], "chosen": "gather", "conflicts": []}
+{"tick": 370, "agent": 2, "top3": [["gather", 0.817], ["forage", 0.621], ["drink", 0.45]], "chosen": "gather", "conflicts": []}
+{"tick": 372, "agent": 0, "top3": [["gather", 0.765], ["rest", 0.459], ["explore", 0.398]], "chosen": "gather", "conflicts": []}
+{"tick": 372, "agent": 1, "top3": [["drink", 0.566], ["forage", 0.555], ["craft", 0.552]], "chosen": "drink", "conflicts": []}
+{"tick": 374, "agent": 1, "top3": [["forage", 0.565], ["craft", 0.552], ["gather", 0.439]], "chosen": "forage", "conflicts": []}
+{"tick": 374, "agent": 2, "top3": [["craft", 0.552], ["forage", 0.55], ["gather", 0.519]], "chosen": "craft", "conflicts": []}
+{"tick": 377, "agent": 0, "top3": [["rest", 0.487], ["gather", 0.467], ["craft", 0.453]], "chosen": "rest", "conflicts": []}
+{"tick": 378, "agent": 2, "top3": [["gather", 0.817], ["forage", 0.625], ["drink", 0.5]], "chosen": "gather", "conflicts": []}
+{"tick": 379, "agent": 1, "top3": [["forage", 0.626], ["craft", 0.552], ["gather", 0.439]], "chosen": "forage", "conflicts": []}
+{"tick": 382, "agent": 2, "top3": [["forage", 0.554], ["craft", 0.552], ["drink", 0.524]], "chosen": "forage", "conflicts": []}
+{"tick": 385, "agent": 0, "top3": [["craft", 0.949], ["gather", 0.77], ["explore", 0.701]], "chosen": "craft", "conflicts": []}
+{"tick": 385, "agent": 1, "top3": [["eat", 0.638], ["craft", 0.552], ["gather", 0.439]], "chosen": "eat", "conflicts": []}
+{"tick": 387, "agent": 1, "top3": [["craft", 0.552], ["gather", 0.439], ["rest", 0.37]], "chosen": "craft", "conflicts": []}
+{"tick": 387, "agent": 2, "top3": [["forage", 0.685], ["drink", 0.554], ["craft", 0.552]], "chosen": "forage", "conflicts": []}
+{"tick": 389, "agent": 0, "top3": [["gather", 1.141], ["explore", 0.746], ["socialize", 0.48]], "chosen": "gather", "conflicts": []}
+{"tick": 391, "agent": 1, "top3": [["gather", 0.809], ["explore", 0.383], ["rest", 0.377]], "chosen": "gather", "conflicts": []}
+{"tick": 392, "agent": 0, "top3": [["craft", 0.949], ["gather", 0.843], ["explore", 0.701]], "chosen": "craft", "conflicts": []}
+{"tick": 393, "agent": 2, "top3": [["forage", 0.714], ["drink", 0.59], ["craft", 0.552]], "chosen": "forage", "conflicts": []}
+{"tick": 396, "agent": 0, "top3": [["gather", 1.141], ["explore", 0.746], ["socialize", 0.495]], "chosen": "gather", "conflicts": []}
+{"tick": 398, "agent": 1, "top3": [["craft", 0.552], ["gather", 0.511], ["rest", 0.41]], "chosen": "craft", "conflicts": []}
+{"tick": 398, "agent": 2, "top3": [["eat", 0.682], ["drink", 0.619], ["craft", 0.552]], "chosen": "eat", "conflicts": []}
+{"tick": 400, "agent": 2, "top3": [["drink", 0.631], ["craft", 0.552], ["gather", 0.447]], "chosen": "drink", "conflicts": []}
+{"tick": 401, "agent": 0, "top3": [["drink", 0.475], ["gather", 0.467], ["craft", 0.452]], "chosen": "drink", "conflicts": []}
+{"tick": 402, "agent": 1, "top3": [["gather", 0.809], ["rest", 0.417], ["explore", 0.383]], "chosen": "gather", "conflicts": []}
+{"tick": 405, "agent": 0, "top3": [["craft", 0.452], ["gather", 0.394], ["eat", 0.374]], "chosen": "craft", "conflicts": []}
+{"tick": 405, "agent": 2, "top3": [["craft", 0.552], ["gather", 0.447], ["tame", 0.365]], "chosen": "craft", "conflicts": []}
+{"tick": 408, "agent": 1, "top3": [["craft", 0.552], ["gather", 0.511], ["rest", 0.448]], "chosen": "craft", "conflicts": []}
+{"tick": 409, "agent": 0, "top3": [["gather", 0.764], ["rest", 0.69], ["eat", 0.395]], "chosen": "gather", "conflicts": []}
+{"tick": 409, "agent": 2, "top3": [["rest", 0.818], ["gather", 0.818], ["tame", 0.365]], "chosen": "rest", "conflicts": []}
+{"tick": 412, "agent": 1, "top3": [["rest", 0.945], ["gather", 0.809], ["tame", 0.365]], "chosen": "rest", "conflicts": []}
+{"tick": 413, "agent": 0, "top3": [["rest", 0.729], ["gather", 0.467], ["craft", 0.453]], "chosen": "rest", "conflicts": []}
+{"tick": 417, "agent": 2, "top3": [["gather", 1.194], ["tame", 0.73], ["explore", 0.639]], "chosen": "gather", "conflicts": [{"action": "explore", "strategy": "safety_first", "plugins": ["grok_night_shelter", "grok_resource_scarcity", "grok_civilization_push"]}]}
+{"tick": 420, "agent": 1, "top3": [["gather", 1.185], ["explore", 0.617], ["rest", 0.534]], "chosen": "gather", "conflicts": [{"action": "explore", "strategy": "safety_first", "plugins": ["grok_night_shelter", "grok_resource_scarcity", "grok_civilization_push"]}]}
+{"tick": 421, "agent": 0, "top3": [["craft", 0.949], ["gather", 0.77], ["tame", 0.73]], "chosen": "craft", "conflicts": [{"action": "explore", "strategy": "safety_first", "plugins": ["grok_night_shelter", "grok_civilization_push"]}]}
+{"tick": 421, "agent": 2, "top3": [["craft", 1.048], ["gather", 0.896], ["tame", 0.73]], "chosen": "craft", "conflicts": [{"action": "explore", "strategy": "safety_first", "plugins": ["grok_night_shelter", "grok_civilization_push"]}]}
+{"tick": 425, "agent": 0, "top3": [["gather", 1.14], ["tame", 0.73], ["explore", 0.632]], "chosen": "gather", "conflicts": [{"action": "explore", "strategy": "safety_first", "plugins": ["grok_night_shelter", "grok_resource_scarcity", "grok_civilization_push"]}]}
+{"tick": 425, "agent": 1, "top3": [["craft", 1.048], ["gather", 0.887], ["tame", 0.73]], "chosen": "craft", "conflicts": [{"action": "explore", "strategy": "safety_first", "plugins": ["grok_night_shelter", "grok_civilization_push"]}]}
+{"tick": 425, "agent": 2, "top3": [["gather", 1.194], ["tame", 0.73], ["explore", 0.639]], "chosen": "gather", "conflicts": [{"action": "explore", "strategy": "safety_first", "plugins": ["grok_night_shelter", "grok_resource_scarcity", "grok_civilization_push"]}]}
+{"tick": 428, "agent": 2, "top3": [["craft", 1.048], ["gather", 0.896], ["tame", 0.73]], "chosen": "craft", "conflicts": [{"action": "explore", "strategy": "safety_first", "plugins": ["grok_night_shelter", "grok_civilization_push"]}]}
+{"tick": 429, "agent": 0, "top3": [["craft", 0.949], ["gather", 0.843], ["tame", 0.73]], "chosen": "craft", "conflicts": [{"action": "explore", "strategy": "safety_first", "plugins": ["grok_night_shelter", "grok_civilization_push"]}]}
+{"tick": 429, "agent": 1, "top3": [["gather", 1.185], ["tame", 0.73], ["explore", 0.617]], "chosen": "gather", "conflicts": [{"action": "explore", "strategy": "safety_first", "plugins": ["grok_night_shelter", "grok_resource_scarcity", "grok_civilization_push"]}]}
+{"tick": 432, "agent": 2, "top3": [["gather", 1.194], ["tame", 0.73], ["explore", 0.639]], "chosen": "gather", "conflicts": [{"action": "explore", "strategy": "safety_first", "plugins": ["grok_night_shelter", "grok_resource_scarcity", "grok_civilization_push"]}]}
+{"tick": 433, "agent": 0, "top3": [["gather", 1.14], ["tame", 0.73], ["explore", 0.632]], "chosen": "gather", "conflicts": [{"action": "explore", "strategy": "safety_first", "plugins": ["grok_night_shelter", "grok_resource_scarcity", "grok_civilization_push"]}]}
+{"tick": 433, "agent": 1, "top3": [["craft", 1.048], ["gather", 0.887], ["tame", 0.73]], "chosen": "craft", "conflicts": [{"action": "explore", "strategy": "safety_first", "plugins": ["grok_night_shelter", "grok_civilization_push"]}]}
+{"tick": 436, "agent": 2, "top3": [["craft", 1.048], ["gather", 0.896], ["tame", 0.73]], "chosen": "craft", "conflicts": [{"action": "explore", "strategy": "safety_first", "plugins": ["grok_night_shelter", "grok_civilization_push"]}]}
+{"tick": 437, "agent": 0, "top3": [["craft", 0.949], ["gather", 0.843], ["tame", 0.73]], "chosen": "craft", "conflicts": [{"action": "explore", "strategy": "safety_first", "plugins": ["grok_night_shelter", "grok_civilization_push"]}]}
+{"tick": 437, "agent": 1, "top3": [["gather", 1.185], ["tame", 0.73], ["explore", 0.617]], "chosen": "gather", "conflicts": [{"action": "explore", "strategy": "safety_first", "plugins": ["grok_night_shelter", "grok_resource_scarcity", "grok_civilization_push"]}]}
+{"tick": 440, "agent": 2, "top3": [["gather", 1.193], ["tame", 0.73], ["explore", 0.639]], "chosen": "gather", "conflicts": [{"action": "explore", "strategy": "safety_first", "plugins": ["grok_night_shelter", "grok_resource_scarcity", "grok_civilization_push"]}]}
+{"tick": 441, "agent": 0, "top3": [["gather", 0.764], ["eat", 0.548], ["rest", 0.371]], "chosen": "gather", "conflicts": []}
+{"tick": 441, "agent": 1, "top3": [["craft", 1.048], ["gather", 0.887], ["tame", 0.73]], "chosen": "craft", "conflicts": [{"action": "explore", "strategy": "safety_first", "plugins": ["grok_night_shelter", "grok_civilization_push"]}]}
+{"tick": 444, "agent": 2, "top3": [["craft", 1.048], ["gather", 0.896], ["tame", 0.73]], "chosen": "craft", "conflicts": [{"action": "explore", "strategy": "safety_first", "plugins": ["grok_night_shelter", "grok_civilization_push"]}]}
+{"tick": 445, "agent": 0, "top3": [["eat", 0.567], ["gather", 0.467], ["craft", 0.453]], "chosen": "eat", "conflicts": []}
+{"tick": 445, "agent": 1, "top3": [["gather", 1.185], ["tame", 0.73], ["rest", 0.625]], "chosen": "gather", "conflicts": [{"action": "explore", "strategy": "safety_first", "plugins": ["grok_night_shelter", "grok_resource_scarcity", "grok_civilization_push"]}]}
+{"tick": 447, "agent": 0, "top3": [["craft", 0.949], ["gather", 0.77], ["explore", 0.587]], "chosen": "craft", "conflicts": [{"action": "explore", "strategy": "safety_first", "plugins": ["grok_night_shelter", "grok_civilization_push"]}]}
+{"tick": 448, "agent": 1, "top3": [["rest", 0.664], ["drink", 0.58], ["craft", 0.552]], "chosen": "rest", "conflicts": []}
+{"tick": 448, "agent": 2, "top3": [["gather", 1.193], ["tame", 0.73], ["explore", 0.639]], "chosen": "gather", "conflicts": [{"action": "explore", "strategy": "safety_first", "plugins": ["grok_night_shelter", "grok_resource_scarcity", "grok_civilization_push"]}]}
+{"tick": 451, "agent": 0, "top3": [["gather", 1.14], ["explore", 0.632], ["socialize", 0.477]], "chosen": "gather", "conflicts": [{"action": "explore", "strategy": "safety_first", "plugins": ["grok_night_shelter", "grok_resource_scarcity", "grok_civilization_push"]}]}
+{"tick": 452, "agent": 2, "top3": [["craft", 1.048], ["gather", 0.895], ["tame", 0.73]], "chosen": "craft", "conflicts": [{"action": "explore", "strategy": "safety_first", "plugins": ["grok_night_shelter", "grok_civilization_push"]}]}
+{"tick": 455, "agent": 0, "top3": [["craft", 0.949], ["gather", 0.843], ["explore", 0.587]], "chosen": "craft", "conflicts": [{"action": "explore", "strategy": "safety_first", "plugins": ["grok_night_shelter", "grok_civilization_push"]}]}
+{"tick": 456, "agent": 1, "top3": [["drink", 0.627], ["craft", 0.552], ["eat", 0.454]], "chosen": "drink", "conflicts": []}
+{"tick": 456, "agent": 2, "top3": [["gather", 1.193], ["tame", 0.73], ["explore", 0.639]], "chosen": "gather", "conflicts": [{"action": "explore", "strategy": "safety_first", "plugins": ["grok_night_shelter", "grok_resource_scarcity", "grok_civilization_push"]}]}
+{"tick": 458, "agent": 1, "top3": [["craft", 1.048], ["gather", 0.814], ["tame", 0.73]], "chosen": "craft", "conflicts": [{"action": "explore", "strategy": "safety_first", "plugins": ["grok_night_shelter", "grok_civilization_push"]}]}
+{"tick": 459, "agent": 0, "top3": [["gather", 1.14], ["explore", 0.632], ["socialize", 0.495]], "chosen": "gather", "conflicts": [{"action": "explore", "strategy": "safety_first", "plugins": ["grok_night_shelter", "grok_resource_scarcity", "grok_civilization_push"]}]}
+{"tick": 460, "agent": 2, "top3": [["craft", 1.048], ["gather", 0.895], ["tame", 0.73]], "chosen": "craft", "conflicts": [{"action": "explore", "strategy": "safety_first", "plugins": ["grok_night_shelter", "grok_civilization_push"]}]}
+{"tick": 462, "agent": 0, "top3": [["craft", 0.948], ["gather", 0.843], ["explore", 0.587]], "chosen": "craft", "conflicts": [{"action": "explore", "strategy": "safety_first", "plugins": ["grok_night_shelter", "grok_civilization_push"]}]}
+{"tick": 462, "agent": 1, "top3": [["gather", 1.185], ["tame", 0.73], ["explore", 0.617]], "chosen": "gather", "conflicts": [{"action": "explore", "strategy": "safety_first", "plugins": ["grok_night_shelter", "grok_resource_scarcity", "grok_civilization_push"]}]}
+{"tick": 464, "agent": 2, "top3": [["gather", 1.193], ["tame", 0.73], ["rest", 0.669]], "chosen": "gather", "conflicts": [{"action": "explore", "strategy": "safety_first", "plugins": ["grok_night_shelter", "grok_resource_scarcity", "grok_civilization_push"]}]}
+{"tick": 466, "agent": 0, "top3": [["gather", 1.141], ["explore", 0.632], ["rest", 0.534]], "chosen": "gather", "conflicts": [{"action": "explore", "strategy": "safety_first", "plugins": ["grok_night_shelter", "grok_resource_scarcity", "grok_civilization_push"]}]}
+{"tick": 466, "agent": 1, "top3": [["craft", 1.048], ["gather", 0.887], ["tame", 0.73]], "chosen": "craft", "conflicts": [{"action": "explore", "strategy": "safety_first", "plugins": ["grok_night_shelter", "grok_civilization_push"]}]}
+{"tick": 468, "agent": 2, "top3": [["craft", 1.048], ["gather", 0.895], ["tame", 0.73]], "chosen": "craft", "conflicts": [{"action": "explore", "strategy": "safety_first", "plugins": ["grok_night_shelter", "grok_civilization_push"]}]}
+{"tick": 470, "agent": 0, "top3": [["craft", 0.948], ["gather", 0.843], ["explore", 0.587]], "chosen": "craft", "conflicts": [{"action": "explore", "strategy": "safety_first", "plugins": ["grok_night_shelter", "grok_civilization_push"]}]}
+{"tick": 470, "agent": 1, "top3": [["gather", 1.185], ["tame", 0.73], ["explore", 0.617]], "chosen": "gather", "conflicts": [{"action": "explore", "strategy": "safety_first", "plugins": ["grok_night_shelter", "grok_resource_scarcity", "grok_civilization_push"]}]}
+{"tick": 472, "agent": 2, "top3": [["gather", 1.193], ["tame", 0.73], ["rest", 0.719]], "chosen": "gather", "conflicts": [{"action": "explore", "strategy": "safety_first", "plugins": ["grok_night_shelter", "grok_resource_scarcity", "grok_civilization_push"]}]}
+{"tick": 474, "agent": 0, "top3": [["gather", 1.141], ["explore", 0.632], ["rest", 0.585]], "chosen": "gather", "conflicts": [{"action": "explore", "strategy": "safety_first", "plugins": ["grok_night_shelter", "grok_resource_scarcity", "grok_civilization_push"]}]}
+{"tick": 474, "agent": 1, "top3": [["craft", 1.048], ["gather", 0.887], ["tame", 0.73]], "chosen": "craft", "conflicts": [{"action": "explore", "strategy": "safety_first", "plugins": ["grok_night_shelter", "grok_civilization_push"]}]}
+{"tick": 475, "agent": 2, "top3": [["craft", 1.048], ["gather", 0.895], ["rest", 0.756]], "chosen": "craft", "conflicts": [{"action": "explore", "strategy": "safety_first", "plugins": ["grok_night_shelter", "grok_civilization_push"]}]}
+{"tick": 478, "agent": 0, "top3": [["rest", 0.625], ["drink", 0.573], ["gather", 0.467]], "chosen": "rest", "conflicts": []}
+{"tick": 478, "agent": 1, "top3": [["gather", 0.809], ["eat", 0.558], ["rest", 0.476]], "chosen": "gather", "conflicts": []}
+{"tick": 479, "agent": 2, "top3": [["gather", 0.817], ["rest", 0.766], ["drink", 0.58]], "chosen": "gather", "conflicts": []}
+{"tick": 482, "agent": 1, "top3": [["eat", 0.577], ["craft", 0.552], ["gather", 0.511]], "chosen": "eat", "conflicts": []}
+{"tick": 482, "agent": 2, "top3": [["drink", 0.598], ["eat", 0.563], ["craft", 0.552]], "chosen": "drink", "conflicts": []}
+{"tick": 484, "agent": 1, "top3": [["craft", 1.048], ["gather", 0.814], ["explore", 0.686]], "chosen": "craft", "conflicts": []}
+{"tick": 484, "agent": 2, "top3": [["eat", 0.572], ["craft", 0.552], ["gather", 0.447]], "chosen": "eat", "conflicts": []}
+{"tick": 486, "agent": 0, "top3": [["drink", 0.62], ["craft", 0.452], ["gather", 0.394]], "chosen": "drink", "conflicts": []}
+{"tick": 486, "agent": 2, "top3": [["craft", 0.552], ["gather", 0.447], ["socialize", 0.371]], "chosen": "craft", "conflicts": []}
+{"tick": 488, "agent": 0, "top3": [["craft", 0.948], ["gather", 0.77], ["explore", 0.701]], "chosen": "craft", "conflicts": []}
+{"tick": 488, "agent": 1, "top3": [["gather", 1.185], ["explore", 0.731], ["socialize", 0.572]], "chosen": "gather", "conflicts": []}
+{"tick": 490, "agent": 2, "top3": [["gather", 0.817], ["explore", 0.405], ["socialize", 0.38]], "chosen": "gather", "conflicts": []}
+{"tick": 491, "agent": 1, "top3": [["craft", 1.048], ["gather", 0.887], ["explore", 0.686]], "chosen": "craft", "conflicts": []}
+{"tick": 492, "agent": 0, "top3": [["gather", 1.14], ["explore", 0.746], ["socialize", 0.569]], "chosen": "gather", "conflicts": []}
+{"tick": 494, "agent": 2, "top3": [["craft", 0.552], ["gather", 0.519], ["rest", 0.394]], "chosen": "craft", "conflicts": []}
+{"tick": 495, "agent": 0, "top3": [["craft", 0.948], ["gather", 0.843], ["explore", 0.701]], "chosen": "craft", "conflicts": []}
+{"tick": 495, "agent": 1, "top3": [["gather", 1.185], ["explore", 0.731], ["socialize", 0.587]], "chosen": "gather", "conflicts": []}
+{"tick": 498, "agent": 1, "top3": [["craft", 1.048], ["gather", 0.887], ["explore", 0.686]], "chosen": "craft", "conflicts": []}
+{"tick": 498, "agent": 2, "top3": [["gather", 0.817], ["explore", 0.405], ["rest", 0.401]], "chosen": "gather", "conflicts": []}
+{"tick": 499, "agent": 0, "top3": [["gather", 1.141], ["explore", 0.746], ["socialize", 0.584]], "chosen": "gather", "conflicts": []}
+{"tick": 501, "agent": 2, "top3": [["craft", 0.552], ["gather", 0.519], ["rest", 0.427]], "chosen": "craft", "conflicts": []}
+{"tick": 502, "agent": 0, "top3": [["craft", 0.948], ["gather", 0.843], ["explore", 0.701]], "chosen": "craft", "conflicts": []}
+{"tick": 502, "agent": 1, "top3": [["gather", 1.185], ["explore", 0.731], ["socialize", 0.603]], "chosen": "gather", "conflicts": []}
+{"tick": 505, "agent": 1, "top3": [["craft", 1.048], ["gather", 0.887], ["explore", 0.686]], "chosen": "craft", "conflicts": []}
+{"tick": 505, "agent": 2, "top3": [["gather", 0.817], ["rest", 0.434], ["socialize", 0.413]], "chosen": "gather", "conflicts": []}
+{"tick": 506, "agent": 0, "top3": [["gather", 1.141], ["explore", 0.746], ["socialize", 0.6]], "chosen": "gather", "conflicts": []}
+{"tick": 508, "agent": 2, "top3": [["craft", 0.552], ["gather", 0.519], ["rest", 0.46]], "chosen": "craft", "conflicts": []}
+{"tick": 509, "agent": 1, "top3": [["gather", 1.185], ["explore", 0.731], ["socialize", 0.618]], "chosen": "gather", "conflicts": []}
+{"tick": 510, "agent": 0, "top3": [["craft", 0.948], ["gather", 0.843], ["explore", 0.701]], "chosen": "craft", "conflicts": []}
+{"tick": 512, "agent": 1, "top3": [["craft", 1.048], ["gather", 0.887], ["explore", 0.686]], "chosen": "craft", "conflicts": []}
+{"tick": 512, "agent": 2, "top3": [["gather", 0.817], ["rest", 0.467], ["socialize", 0.429]], "chosen": "gather", "conflicts": []}
+{"tick": 514, "agent": 0, "top3": [["gather", 1.141], ["explore", 0.746], ["socialize", 0.618]], "chosen": "gather", "conflicts": []}
+{"tick": 515, "agent": 2, "top3": [["craft", 0.552], ["gather", 0.52], ["rest", 0.493]], "chosen": "craft", "conflicts": []}
+{"tick": 516, "agent": 1, "top3": [["gather", 1.185], ["explore", 0.731], ["socialize", 0.634]], "chosen": "gather", "conflicts": []}
+{"tick": 518, "agent": 0, "top3": [["craft", 0.948], ["gather", 0.843], ["explore", 0.701]], "chosen": "craft", "conflicts": []}
+{"tick": 519, "agent": 2, "top3": [["gather", 0.817], ["rest", 0.5], ["socialize", 0.444]], "chosen": "gather", "conflicts": []}
+{"tick": 520, "agent": 1, "top3": [["craft", 0.552], ["gather", 0.511], ["drink", 0.509]], "chosen": "craft", "conflicts": []}
+{"tick": 522, "agent": 0, "top3": [["gather", 1.141], ["explore", 0.746], ["socialize", 0.635]], "chosen": "gather", "conflicts": []}
+{"tick": 523, "agent": 2, "top3": [["craft", 0.552], ["rest", 0.527], ["gather", 0.519]], "chosen": "craft", "conflicts": []}
+{"tick": 524, "agent": 1, "top3": [["gather", 0.809], ["drink", 0.534], ["explore", 0.383]], "chosen": "gather", "conflicts": []}
+{"tick": 526, "agent": 0, "top3": [["craft", 0.948], ["gather", 0.843], ["explore", 0.701]], "chosen": "craft", "conflicts": []}
+{"tick": 527, "agent": 2, "top3": [["gather", 0.817], ["rest", 0.534], ["socialize", 0.462]], "chosen": "gather", "conflicts": []}
+{"tick": 528, "agent": 1, "top3": [["drink", 0.558], ["craft", 0.552], ["gather", 0.511]], "chosen": "drink", "conflicts": []}
+{"tick": 530, "agent": 0, "top3": [["gather", 1.141], ["explore", 0.746], ["socialize", 0.653]], "chosen": "gather", "conflicts": []}
+{"tick": 530, "agent": 1, "top3": [["craft", 0.552], ["gather", 0.438], ["socialize", 0.385]], "chosen": "craft", "conflicts": []}
+{"tick": 531, "agent": 2, "top3": [["rest", 0.56], ["craft", 0.552], ["gather", 0.519]], "chosen": "rest", "conflicts": []}
+{"tick": 534, "agent": 0, "top3": [["craft", 0.948], ["gather", 0.843], ["explore", 0.701]], "chosen": "craft", "conflicts": []}
+{"tick": 534, "agent": 1, "top3": [["gather", 0.809], ["forage", 0.407], ["socialize", 0.394]], "chosen": "gather", "conflicts": []}
+{"tick": 538, "agent": 0, "top3": [["gather", 0.765], ["forage", 0.616], ["drink", 0.434]], "chosen": "gather", "conflicts": []}
+{"tick": 538, "agent": 1, "top3": [["craft", 0.552], ["gather", 0.511], ["rest", 0.404]], "chosen": "craft", "conflicts": []}
+{"tick": 539, "agent": 2, "top3": [["craft", 1.048], ["gather", 0.823], ["socialize", 0.769]], "chosen": "craft", "conflicts": []}
+{"tick": 542, "agent": 0, "top3": [["forage", 0.545], ["gather", 0.467], ["drink", 0.459]], "chosen": "forage", "conflicts": []}
+{"tick": 542, "agent": 1, "top3": [["gather", 0.809], ["forage", 0.448], ["socialize", 0.412]], "chosen": "gather", "conflicts": []}
+{"tick": 543, "agent": 2, "top3": [["gather", 1.193], ["socialize", 0.778], ["explore", 0.753]], "chosen": "gather", "conflicts": []}
+{"tick": 545, "agent": 1, "top3": [["craft", 0.552], ["gather", 0.511], ["rest", 0.437]], "chosen": "craft", "conflicts": []}
+{"tick": 546, "agent": 2, "top3": [["craft", 1.048], ["gather", 0.895], ["socialize", 0.785]], "chosen": "craft", "conflicts": []}

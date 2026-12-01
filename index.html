@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Primal Divinity — Prototype</title>
+<style>
+:root{--bg:#1a1410;--pn:#2b2118e6;--bd:#7a5a36;--tx:#f0e2c4;--ac:#e0a43a}
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:var(--bg);color:var(--tx);font:12px/1.35 ui-monospace,Menlo,monospace;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;image-rendering:pixelated;cursor:crosshair}
+img.i{width:18px;height:18px;image-rendering:pixelated;vertical-align:middle}
+.pn{position:fixed;background:var(--pn);border:2px solid var(--bd);border-radius:4px;padding:6px}
+button,select,input{font:inherit;color:var(--tx);background:#3d2f20;border:1px solid var(--bd);border-radius:3px;padding:3px 6px;cursor:pointer}
+button:hover{background:#5a4429}button.on{background:var(--ac);color:#201408}
+#top{top:4px;left:4px;right:4px;display:flex;gap:4px;flex-wrap:wrap;align-items:center;padding:4px}
+#st{margin-left:auto;opacity:.9}
+#god{left:4px;bottom:4px;max-width:46vw}#ed{left:4px;bottom:4px;max-width:60vw;display:none}
+#info{right:4px;top:48px;width:min(250px,44vw);max-height:46vh;overflow:auto}
+#ai{right:4px;bottom:4px;width:min(330px,60vw);max-height:46vh;overflow:auto;display:none}
+#choice{left:50%;top:56px;transform:translateX(-50%);display:none;text-align:center;border-color:var(--ac)}
+#log{left:4px;bottom:92px;pointer-events:none;background:none;border:none;color:#fff;text-shadow:1px 1px #000;max-width:46vw}
+#hide{display:none}
+.b{height:6px;background:#0006;margin:1px 0 3px}.b i{display:block;height:100%}
+.row{display:flex;gap:6px;align-items:center;justify-content:space-between}
+.chip{display:inline-block;background:#4a3822;border-radius:8px;padding:0 6px;margin:1px}
+h4{margin:6px 0 2px;color:var(--ac);font-size:12px}table{border-collapse:collapse;width:100%}td,th{padding:1px 3px;text-align:right;border-bottom:1px solid #fff2}td:first-child,th:first-child{text-align:left}
+.tr{font-size:10px;opacity:.9;border-bottom:1px solid #fff1}
+</style></head><body>
+<canvas id="c"></canvas>
+<div id="top" class="pn"></div>
+<div id="info" class="pn"></div>
+<div id="god" class="pn"></div>
+<div id="ed" class="pn"></div>
+<div id="ai" class="pn"></div>
+<div id="choice" class="pn"><b>God Choice</b> — respons persembahan <span id="cd"></span><br><button data-c="bless">✨ Berkah</button> <button data-c="curse">☠ Kutuk</button> <button data-c="ignore">… Abaikan</button></div>
+<div id="log" class="pn"></div>
+<script src="policies.js" onerror="void 0"></script>
+<script src="pd_engine.js"></script><script src="pd_core.js"></script>
+<script>
+const T = 16, $ = s => document.querySelector(s), IM = {};
+const img = p => IM[p] || (IM[p] = Object.assign(new Image(), {src: 'assets/' + p})), ready = i => i.complete && i.naturalWidth > 0;
+const icon = (p, t) => `<img class="i" src="assets/ui/icons/${p}.png" alt="${t || ''}" title="${t || ''}">`;
+const POL = Object.assign({baseline: {name: 'baseline', params: {}}}, window.PD_POLICIES || {});
+const cv = $('#c'), ctx = cv.getContext('2d'); let G, cam = {x: 0, y: 0, z: 3}, mode = 'view', tool = 'select', brush = 1, speed = 1, paused = false, sel = null, follow = false, acc = 0, alpha = 1, aiOpen = false, last = 0, snd = null;
+function newWorld(o) { const pol = G ? G.policy : (POL.claude || POL.baseline); G = PDCore.create(o); G.policy = pol; G.askGod = true; sel = null; follow = false; cam.x = G.spawn.x * T; cam.y = G.spawn.y * T; resize(); }
+function resize() { const d = devicePixelRatio || 1; cv.width = innerWidth * d; cv.height = innerHeight * d; cam.d = d; }
+addEventListener('resize', resize);
+function beep(f, d, ty, v) { try { snd = snd || new AudioContext(); const o = snd.createOscillator(), g = snd.createGain(); o.type = ty || 'square'; o.frequency.value = f; g.gain.value = v || .04; o.connect(g); g.connect(snd.destination); o.start(); g.gain.exponentialRampToValueAtTime(.0001, snd.currentTime + d); o.stop(snd.currentTime + d); } catch (e) {} }
+function thunder() { try { snd = snd || new AudioContext(); const n = snd.sampleRate * .6, b = snd.createBuffer(1, n, snd.sampleRate), d = b.getChannelData(0); for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / n) ** 2; const s = snd.createBufferSource(), g = snd.createGain(); g.gain.value = .25; s.buffer = b; s.connect(g); g.connect(snd.destination); s.start(); } catch (e) {} }
+
+// ---------- UI construction ----------
+const GOD = [['select', 'ed_select', 'Pilih', 'ed'], ['bless', 'gp_blessing', 'Berkah'], ['curse', 'gp_curse', 'Kutukan'], ['gift', 'gp_gift', 'Beri benda'], ['summon', 'gp_companion', 'Pendamping'], ['lightning', 'gp_ritual', 'Petir'], ['eruption', 'gp_volcano', 'Gunung berapi'],
+  ['rain', 'gp_lake', 'Hujan'], ['storm', 'gp_storm', 'Badai'], ['raise', 'gp_terrain_raise', 'Tinggikan'], ['lower', 'gp_terrain_lower', 'Rendahkan'], ['river', 'gp_river', 'Sungai'], ['lake', 'gp_lake', 'Danau'], ['swamp', 'gp_swamp', 'Rawa'], ['arid', 'gp_arid', 'Gersang'], ['grow', 'gp_vegetation', 'Tumbuhkan']];
+const TER = [['grass', 0], ['dirt', 1], ['sand', 2], ['mud', 3], ['stone', 4], ['ash', 5], ['shallow', 6], ['deep', 7], ['lava', 8]];
+const OBJ = ['tree', 'bush', 'rock', 'mush', 'altar', 'pond', 'sacred_tree', 'crater', 'hut', 'human', 'child', 'rex', 'trike', 'erase'];
+const ic = n => n.startsWith('gp_') ? 'god_powers/icon_' + n : 'editor/icon_' + n;
+$('#top').innerHTML = `<button id="mV" class="on">${icon('gameplay/icon_mode_view', 'View')} View</button><button id="mE">${icon('gameplay/icon_mode_editor', 'Editor')} Editor</button>
+<button id="pp">${icon('gameplay/icon_time_pause', 'Pause')}</button><button data-s="1" class="sp on">1x</button><button data-s="3" class="sp">3x</button><button data-s="8" class="sp">8x</button>
+<button id="zo">${icon('gameplay/icon_zoom_out', '-')}</button><button id="zi">${icon('gameplay/icon_zoom_in', '+')}</button><button id="fl">${icon('gameplay/icon_camera_follow', 'Follow')} Ikuti</button><button id="cc">${icon('gameplay/icon_camera_center', 'Center')}</button>
+<button id="ab">${icon('gameplay/icon_ai_monitor', 'AI')} AI Monitor</button><span id="st"></span>`;
+$('#god').innerHTML = `<div class="row"><b>${icon('gameplay/icon_god_power')} Kekuatan Dewa</b><button id="gx">–</button></div><div id="gb">` + GOD.map(g => `<button data-t="${g[0]}" title="${g[2]}">${icon(ic(g[1]), g[2])}</button>`).join('') + `</div>`;
+$('#ed').innerHTML = `<div class="row"><b>${icon('editor/icon_ed_terrain')} Editor</b><span>Kuas <select id="br"><option>0</option><option selected>1</option><option>2</option><option>3</option></select></span></div>` +
+  TER.map(t => `<button data-t="t:${t[1]}">${t[0]}</button>`).join('') + '<br>' + OBJ.map(o => `<button data-t="o:${o}">${o}</button>`).join('') +
+  `<div class="row" style="margin-top:4px;flex-wrap:wrap">seed<input id="sd" size="3" value="7"> manusia<input id="nh" size="2" value="12"> rex<input id="nr" size="1" value="2"> trike<input id="nt" size="1" value="6"> pangan<input id="nf" size="2" value="1"> berkah<input id="nb" size="3" value="0.4"><button id="nw">Buat dunia</button><button id="ex">Ekspor skenario</button></div>`;
+$('#ed').querySelector('#br').onchange = e => brush = +e.target.value;
+const setTool = t => { tool = t; document.querySelectorAll('[data-t]').forEach(b => b.classList.toggle('on', b.dataset.t === t)); };
+document.querySelectorAll('[data-t]').forEach(b => b.onclick = () => { setTool(b.dataset.t); beep(500, .05); });
+$('#gx').onclick = () => { const g = $('#gb'); g.style.display = g.style.display === 'none' ? '' : 'none'; };
+const setMode = m => { mode = m; $('#mV').classList.toggle('on', m === 'view'); $('#mE').classList.toggle('on', m === 'editor'); $('#god').style.display = m === 'view' ? '' : 'none'; $('#ed').style.display = m === 'editor' ? '' : 'none'; setTool('select'); beep(m === 'view' ? 440 : 660, .08); };
+$('#mV').onclick = () => setMode('view'); $('#mE').onclick = () => setMode('editor');
+$('#pp').onclick = () => { paused = !paused; $('#pp').innerHTML = icon('gameplay/icon_time_' + (paused ? 'play' : 'pause')); };
+document.querySelectorAll('.sp').forEach(b => b.onclick = () => { speed = +b.dataset.s; document.querySelectorAll('.sp').forEach(x => x.classList.toggle('on', x === b)); });
+const zoom = (f, cx, cy) => { const o = cam.z; cam.z = Math.max(1, Math.min(8, cam.z * f)); if (cx != null) { cam.x += cx / o - cx / cam.z; cam.y += cy / o - cy / cam.z; } };
+$('#zi').onclick = () => zoom(1.25); $('#zo').onclick = () => zoom(.8); $('#cc').onclick = () => { cam.x = G.spawn.x * T; cam.y = G.spawn.y * T; };
+$('#fl').onclick = () => { follow = !follow && !!sel; $('#fl').classList.toggle('on', follow); };
+$('#ab').onclick = () => { aiOpen = !aiOpen; $('#ai').style.display = aiOpen ? 'block' : 'none'; $('#ab').classList.toggle('on', aiOpen); };
+$('#nw').onclick = () => { const v = id => +$('#' + id).value; newWorld({seed: v('sd'), humans: v('nh'), predators: v('nr'), herbs: v('nt'), food: v('nf'), p_bless: v('nb')}); };
+$('#ex').onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(G.exportScenario(), null, 1)], {type: 'application/json'})); a.download = 'editor_scenario.json'; a.click(); };
+document.querySelectorAll('#choice button').forEach(b => b.onclick = () => G.respond(b.dataset.c));
+
+// ---------- input ----------
+const ptr = new Map(); let drag = null, pinch = 0, lastTile = '';
+const toTile = e => { const x = e.clientX / cam.z + cam.x, y = e.clientY / cam.z + cam.y; return {x: Math.floor(x / T), y: Math.floor(y / T), wx: x / T, wy: y / T}; };
+const isBrush = t => t.startsWith('t:') || ['raise', 'lower', 'river', 'lake', 'swamp', 'arid', 'grow', 'o:erase'].includes(t);
+function pick(p) { let b = null, bd = 1.8; for (const h of G.humans) if (h.alive || !h.removed) { const d = Math.hypot(h.x + .5 - p.wx, h.y + .5 - p.wy); if (d < bd) { bd = d; b = h; } } for (const d of G.dinos) { const q = Math.hypot(d.x + .5 - p.wx, d.y + .5 - p.wy); if (q < bd + .3) { bd = q; b = d; } } return b; }
+function act(e) { const p = toTile(e), k = p.x + ',' + p.y; if (!G.inb(p.x, p.y)) return;
+  if (mode === 'view' && tool === 'select') { sel = pick(p); return; }
+  if (mode === 'editor') { if (tool === 'select') { sel = pick(p); return; } if (tool.startsWith('t:')) G.paint(p.x, p.y, +tool.slice(2), brush); else if (tool === 'o:erase') G.erase(p.x, p.y); else if (tool.startsWith('o:')) G.place(tool.slice(2), p.x, p.y); beep(300, .03); return; }
+  if (['raise', 'lower'].includes(tool)) { for (let dy = -brush; dy <= brush; dy++) for (let dx = -brush; dx <= brush; dx++) if (G.inb(p.x + dx, p.y + dy)) G.shift(p.x + dx, p.y + dy, tool === 'raise'); }
+  else if (tool === 'river') G.paint(p.x, p.y, 6, 0); else if (tool === 'lake') { G.paint(p.x, p.y, 6, 3); G.paint(p.x, p.y, 7, 1); } else if (tool === 'swamp') G.paint(p.x, p.y, 3, 2); else if (tool === 'arid') { G.paint(p.x, p.y, 2, 2); }
+  else if (tool === 'grow') { for (let dy = -3; dy <= 3; dy++) for (let dx = -3; dx <= 3; dx++) if (G.rng() < .25 && G.walk(p.x + dx, p.y + dy) && !G.objs.has(G.k(p.x + dx, p.y + dy)) && G.terr[G.k(p.x + dx, p.y + dy)] <= 3) G.place(G.rng() < .5 ? 'tree' : 'bush', p.x + dx, p.y + dy); }
+  else { if (G.god(tool, p.x, p.y)) { if (tool === 'lightning') thunder(); else beep(700, .12, 'sine'); } else beep(150, .1); } }
+cv.addEventListener('pointerdown', e => { cv.setPointerCapture(e.pointerId); ptr.set(e.pointerId, {x: e.clientX, y: e.clientY}); drag = {x: e.clientX, y: e.clientY, cx: cam.x, cy: cam.y, moved: false, paint: mode !== 'view' ? isBrush(tool) : isBrush(tool) && !['raise', 'lower'].includes(tool) ? false : false}; if (ptr.size === 2) { const [a, b] = [...ptr.values()]; pinch = Math.hypot(a.x - b.x, a.y - b.y); } if (drag.paint) act(e); });
+cv.addEventListener('pointermove', e => { if (!ptr.has(e.pointerId)) return; ptr.set(e.pointerId, {x: e.clientX, y: e.clientY});
+  if (ptr.size === 2) { const [a, b] = [...ptr.values()], d = Math.hypot(a.x - b.x, a.y - b.y); zoom(d / pinch, (a.x + b.x) / 2, (a.y + b.y) / 2); pinch = d; drag && (drag.moved = true); return; }
+  if (!drag) return; if (drag.paint) { const p = toTile(e), k = p.x + ',' + p.y; if (k !== lastTile) { lastTile = k; act(e); } return; }
+  if (Math.hypot(e.clientX - drag.x, e.clientY - drag.y) > 5) drag.moved = true; if (drag.moved) { cam.x = drag.cx - (e.clientX - drag.x) / cam.z; cam.y = drag.cy - (e.clientY - drag.y) / cam.z; follow = false; $('#fl').classList.remove('on'); } });
+cv.addEventListener('pointerup', e => { ptr.delete(e.pointerId); if (drag && !drag.moved && !drag.paint && ptr.size === 0) act(e); if (!ptr.size) drag = null; });
+cv.addEventListener('wheel', e => { e.preventDefault(); zoom(e.deltaY < 0 ? 1.15 : .87, e.clientX, e.clientY); }, {passive: false});
+addEventListener('keydown', e => { const k = e.key; if (k === ' ') { $('#pp').click(); e.preventDefault(); } else if (k === '+' || k === '=') zoom(1.25); else if (k === '-') zoom(.8); else if (k === '1' || k === '2' || k === '3') document.querySelectorAll('.sp')[+k - 1].click(); else if (k.startsWith('Arrow')) { const s = 40 / cam.z; cam.x += k === 'ArrowRight' ? s : k === 'ArrowLeft' ? -s : 0; cam.y += k === 'ArrowDown' ? s : k === 'ArrowUp' ? -s : 0; } });
+
+// ---------- rendering ----------
+const HROW = {gather: [12, 4], forage: [12, 4], hunt: [12, 4], craft: [14, 4], build: [15, 4], eat: [16, 4], drink: [16, 4], rest: [17, 2], socialize: [18, 4], tame: [18, 4], worship: [19, 4]};
+const hash = (x, y) => (x * 73856093 ^ y * 19349663) >>> 0;
+function tileSrc(t, x, y, f) { const h = hash(x, y); switch (t) { case 0: return [h % 4, 0]; case 1: return [6 + (h & 1), 0]; case 2: return [8 + (h & 1), 0]; case 3: return [10 + (h & 1), 0]; case 4: return [12 + (h & 1), 0]; case 5: return [14, 0]; case 6: return [15, 6 + f]; case 7: return [15, 10 + f]; default: return [15, 14 + f]; } }
+function spr(path, sx, sy, sw, sh, dx, dy, dw, dh, fallback) { const i = img(path); if (ready(i)) ctx.drawImage(i, sx, sy, sw, sh, dx, dy, dw || sw, dh || sh); else if (fallback) { ctx.fillStyle = fallback; ctx.fillRect(dx, dy, dw || sw, dh || sh); } }
+function draw(ts) { const d = cam.d, W = cv.width / d / cam.z, H = cv.height / d / cam.z; ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = '#0d0a07'; ctx.fillRect(0, 0, cv.width, cv.height); ctx.imageSmoothingEnabled = false;
+  const z = cam.z * d; ctx.setTransform(z, 0, 0, z, -Math.round(cam.x * z), -Math.round(cam.y * z));
+  const x0 = Math.max(0, Math.floor(cam.x / T)), y0 = Math.max(0, Math.floor(cam.y / T)), x1 = Math.min(G.W - 1, Math.ceil((cam.x + W) / T)), y1 = Math.min(G.H - 1, Math.ceil((cam.y + H) / T)), f = Math.floor(ts / 250) % 4, ti = img('terrain/tileset_terrain.png');
+  for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) { const t = G.terr[G.k(x, y)], [c, r] = tileSrc(t, x, y, f); if (ready(ti)) ctx.drawImage(ti, c * T, r * T, T, T, x * T, y * T, T + .4, T + .4); else { ctx.fillStyle = ['#5a9640', '#8d6541', '#e3c78c', '#6d5339', '#6e7383', '#4e4e58', '#46a0b0', '#1d4768', '#f27a1a'][t]; ctx.fillRect(x * T, y * T, T + .4, T + .4); } }
+  if (mode === 'editor') { ctx.strokeStyle = '#ffffff22'; ctx.lineWidth = .5; ctx.beginPath(); for (let x = x0; x <= x1 + 1; x++) { ctx.moveTo(x * T, y0 * T); ctx.lineTo(x * T, (y1 + 1) * T); } for (let y = y0; y <= y1 + 1; y++) { ctx.moveTo(x0 * T, y * T); ctx.lineTo((x1 + 1) * T, y * T); } ctx.stroke(); }
+  const L = [], ms = ts / 125 | 0;
+  for (const o of G.objs.values()) { if (o.x < x0 - 3 || o.x > x1 + 3 || o.y < y0 - 3 || o.y > y1 + 3) continue; L.push([o.y, () => { const bx = o.x * T + 8, by = o.y * T + 15;
+    if (o.k === 'tree') spr(`vegetation/tree_big_${o.v}.png`, 0, 0, 52, 60, bx - 26, by - 58, 52, 60, '#2a6a2a'); else if (o.k === 'bush') { ctx.globalAlpha = o.fruit ? 1 : .55; spr(`vegetation/bush_${o.v}.png`, 0, 0, 24, 24, bx - 12, by - 20, 24, 24, '#3a8a3a'); ctx.globalAlpha = 1; }
+    else if (o.k === 'rock') spr(`environment/rocks/rock_${o.v}.png`, 0, 0, 44, 36, bx - 14, by - 22, 28, 23, '#777'); else spr(`vegetation/mushroom_${o.v}.png`, 0, 0, 24, 24, bx - 12, by - 20, 24, 24, '#b55'); }]); }
+  for (const s of G.shrines) L.push([s.y, () => { const bx = s.x * T + 8, by = s.y * T + 15, act = G.ritual && G.ritual.shrine === s, fr = ms % 4;
+    if (s.k === 'altar') spr('buildings/special/altar_four_pillars.png', act ? 84 : 0, 0, 84, 76, bx - 34, by - 60, 68, 62, '#888'); else if (s.k === 'pond') spr('buildings/special/sacred_pond.png', fr * 68, 0, 68, 60, bx - 34, by - 40, 68, 60, '#38a'); else if (s.k === 'sacred_tree') spr('buildings/special/sacred_tree.png', fr * 76, 0, 76, 84, bx - 30, by - 66, 60, 66, '#3a3'); else spr('buildings/special/ritual_crater.png', fr * 68, 0, 68, 60, bx - 34, by - 40, 68, 60, '#a30'); }]);
+  for (const h of G.huts) L.push([h.y, () => { const n = h.k === 'hut' ? 44 : 52, m = h.k === 'hut' ? 44 : 48; spr(`buildings/settlement/${h.k}.png`, 0, 0, n, m, h.x * T + 8 - n * .3, h.y * T + 15 - m * .6, n * .6, m * .6, '#a73'); }]);
+  for (const a of G.humans) { if (a.removed) continue; L.push([a.y, () => { const px = a.px + (a.x - a.px) * alpha, py = a.py + (a.y - a.py) * alpha, mv = (a.px !== a.x || a.py !== a.y) && alpha < 1, dx = px * T + 8, dy = py * T + 15;
+    let [row, n] = !a.alive ? [22, 5] : mv ? [(a.act === 'flee' ? 8 : 4) + a.dir, 6] : HROW[a.act] || [a.dir, 4]; const fr = !a.alive ? 4 : ms % n, sc = a.child ? .75 : 1;
+    if (sel === a) spr('ui/editor/select_ring.png', 0, 0, 20, 20, dx - 10, dy - 10, 20, 20); ctx.fillStyle = '#0004'; ctx.beginPath(); ctx.ellipse(dx, dy - 1, 6, 2.5, 0, 0, 7); ctx.fill();
+    spr(`characters/villagers/${a.spr}.png`, fr * 24, row * 32, 24, 32, dx - 12 * sc, dy - 29 * sc, 24 * sc, 32 * sc, '#c96'); if (a.alive && a.hp < 60) { ctx.fillStyle = '#400'; ctx.fillRect(dx - 6, dy - 33, 12, 2); ctx.fillStyle = '#e44'; ctx.fillRect(dx - 6, dy - 33, 12 * a.hp / 100, 2); } }]); }
+  for (const q of G.dinos) L.push([q.y, () => { const px = q.px + (q.x - q.px) * alpha, py = q.py + (q.y - q.py) * alpha, mv = (q.px !== q.x || q.py !== q.y) && alpha < 1, rex = q.k === 'rex', S = rex ? 40 : 32, cx = px * T + 8, cy = py * T + 14; let row = q.dir, n = 4;
+    if (rex) { if (q.anim === 'attack') { row = 12 + q.dir; n = 4; } else if (mv) { row = (q.anim === 'run' ? 8 : 4) + q.dir; n = 6; } } else if (mv) { row = 4 + q.dir; n = 6; }
+    if (sel === q) spr('ui/editor/select_ring.png', 0, 0, 20, 20, cx - 10, cy - 10, 20, 20); spr(rex ? 'dinosaurs/predator/predator_rex.png' : q.k === 'tamed' ? 'dinosaurs/tamed/tamed_trike.png' : 'dinosaurs/herbivore/herbivore_trike.png', (ms % n) * S, row * S, S, S, cx - S * .45, cy - S * .75, S * .9, S * .9, rex ? '#a22' : '#6a4'); }]);
+  L.sort((a, b) => a[0] - b[0]).forEach(l => l[1]());
+  for (const e of G.fx) { const a = G.t - e.t, bx = e.x * T + 8, by = e.y * T + 15;
+    if (e.k === 'lightning') spr('ritual/fx/lightning_strike.png', Math.min(5, a / 3 | 0) * 48, 0, 48, 96, bx - 24, by - 90, 48, 96); else if (e.k === 'circle') spr('ritual/fx/ritual_circle.png', ms % 6 * 80, 0, 80, 48, bx - 40, by - 24, 80, 48);
+    else if (e.k === 'eruption') { ctx.fillStyle = `rgba(255,${100 + a * 3},20,${.8 - a / 50})`; for (let i = 0; i < 9; i++) ctx.fillRect(bx + Math.sin(i * 2 + a) * a, by - a * 1.5 + i * 2, 3, 3); } else spr(`ritual/fx/effect_${e.k}.png`, Math.min(7, a / 3 | 0) * 40, 0, 40, 56, bx - 20, by - 50, 40, 56); }
+  if (mode === 'editor' || (mode === 'view' && tool !== 'select')) { const p = toTile({clientX: mx, clientY: my}); ctx.strokeStyle = '#ffe08a'; ctx.lineWidth = .8; const r = isBrush(tool) ? brush : 0; ctx.strokeRect((p.x - r) * T, (p.y - r) * T, (2 * r + 1) * T, (2 * r + 1) * T); }
+  ctx.setTransform(d, 0, 0, d, 0, 0); const tod = (G.t % 240) / 240, na = tod > .7 ? .42 * Math.min(1, (tod - .7) / .08, (1.02 - tod) / .08) : 0, sa = G.weather === 'storm' ? .22 : G.weather === 'rain' ? .1 : 0, A = Math.max(0, na) + sa;
+  if (A > 0) { ctx.fillStyle = `rgba(8,14,50,${A})`; ctx.fillRect(0, 0, innerWidth, innerHeight); }
+  if (G.weather !== 'clear') { ctx.strokeStyle = '#bfe3ff88'; ctx.beginPath(); const n = G.weather === 'storm' ? 160 : 80; for (let i = 0; i < n; i++) { const x = (i * 97 + ts * .5) % innerWidth, y = (i * 53 + ts * 1.1) % innerHeight; ctx.moveTo(x, y); ctx.lineTo(x - 3, y + 9); } ctx.stroke(); } }
+let mx = 0, my = 0; cv.addEventListener('pointermove', e => { mx = e.clientX; my = e.clientY; });
+
+// ---------- panels ----------
+const bar = (v, c) => `<div class="b"><i style="width:${Math.max(0, Math.min(1, v)) * 100}%;background:${c}"></i></div>`;
+const NC = {food: '#d9763a', water: '#4aa3d9', energy: '#e0c43a', safety: '#7ac36a', social: '#c07ad9'};
+function info() { const s = sel; let h = '';
+  if (s && s.needs) { h = `<b>${s.name}</b> #${s.id} ${s.alive ? '' : '☠'} ${s.child ? '(anak)' : ''}<br>aksi: <span class="chip">${s.alive ? s.act : 'mati'}</span> umur ${s.age}${icon('entity/icon_health')}${bar(s.hp / 100, '#e44')}<h4>${icon('entity/icon_needs')} Kebutuhan</h4>` + Object.entries(s.needs).map(([k, v]) => `${k}${bar(v, NC[k])}`).join('') +
+    `<h4>${icon('entity/icon_trait')} Trait</h4>` + s.traits.map(t => `<span class="chip">${t}</span>`).join('') + `<h4>${icon('entity/icon_personality')} Personality</h4>` + Object.entries(s.pers).map(([k, v]) => `${k}${bar(v, '#caa')}`).join('') +
+    `<h4>${icon('entity/icon_belief')} Belief</h4>${bar(s.belief, '#c9a0ff')}<div>inv: 🍖${s.inv.food} 🪵${s.inv.wood} 🪨${s.inv.stone} 🦴${s.inv.bone} ${s.home ? '🏠' : ''}</div><h4>${icon('entity/icon_knowledge')} Knowledge</h4>` + ([...s.know].map(k => `<span class="chip">${k}</span>`).join('') || '—') +
+    `<h4>${icon('entity/icon_social_bond')} Ikatan</h4>` + (Object.entries(s.bonds).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([id, v]) => { const o = G.humans.find(x => x.id == id); return `${o ? o.name : id} ${v.toFixed(1)}`; }).join(', ') || '—') + `<h4>${icon('entity/icon_memory')} Memori</h4>` + s.mem.slice(0, 6).map(m => `<div class="tr">t${m.t} ${m.txt}</div>`).join(''); }
+  else if (s) h = `<b>${s.k}</b> #${s.id}<br>${s.owner != null ? 'pemilik #' + s.owner : 'liar'}`;
+  else { const al = G.humans.filter(x => x.alive), d = G.doctrine; h = `<h4>${icon('gameplay/icon_world_info')} Dunia</h4>Populasi ${al.length} · lahir ${G.ev.births} · mati ${G.ev.deaths}<br>Penemuan ${G.ev.discoveries} · ritual ${G.ev.rituals} · jinak ${G.ev.tamed} · rumah ${G.ev.homes}<h4>Ideologi</h4>` + Object.entries(d).map(([k, v]) => `${k}${bar(v, '#c9a0ff')}`).join('') + `<div style="opacity:.7">Klik makhluk untuk melihat detail.</div>`; }
+  $('#info').innerHTML = h; }
+const TXT = n => `${n}`;
+function aiPanel() { const sA = G.stats.actions, tot = Object.values(sA).reduce((a, b) => a + b, 0) || 1, m = G.metrics(), R = window.PD_REPORT;
+  $('#ai').innerHTML = `<div class="row"><b>${icon('ai/icon_ai_training')} Avatar:</b><select id="pol">` + Object.keys(POL).map(k => `<option ${k === G.policy.name ? 'selected' : ''}>${k}</option>`).join('') + `</select><input type="file" id="imp" accept=".json" style="width:84px"></div>
+  <div>keputusan ${G.ev.decisions} · policy <span class="chip">${G.policy.name}</span>${G.policy.plugins ? ' plugin ' + G.policy.plugins.length : ''}</div><h4>${icon('ai/icon_ai_chart')} Statistik keputusan</h4>` + PD.ACTIONS.map(a => `${a} ${sA[a] || 0}${bar((sA[a] || 0) / tot * 3, '#e0a43a')}`).join('') +
+    `<h4>${icon('ai/icon_ai_report')} Metrik live</h4><table>` + Object.entries(m).map(([k, v]) => `<tr><td>${k}</td><td>${v}</td></tr>`).join('') + `</table><h4>${icon('ai/icon_ai_trace')} Decision trace</h4>` +
+    G.trace.slice(-10).reverse().map(t => `<div class="tr">t${t.tick} ${t.agent} → <b>${t.chosen}</b> [${t.top3.map(x => x[0] + ' ' + x[1]).join(', ')}]${t.conflicts.length ? ' ⚠' + t.conflicts.map(c => c.action).join(',') : ''}</div>`).join('') +
+    (R ? `<h4>Perbandingan AI (sandbox, seed ${R.seeds.length}x)</h4><table><tr><th></th><th>komposit</th><th>survive</th></tr>` + Object.entries(R.summary).map(([k, v]) => `<tr><td>${k}</td><td>${v.composite}</td><td>${v.survival_rate}</td></tr>`).join('') + '</table>' : '<div>Jalankan evaluate.py untuk perbandingan.</div>');
+  $('#pol').onchange = e => { G.policy = POL[e.target.value]; }; $('#imp').onchange = e => { const f = e.target.files[0]; if (!f) return; f.text().then(t => { const p = JSON.parse(t); if (!p.params && !p.name) throw 0; p.name = p.name || f.name; p.params = p.params || {}; POL[p.name] = p; G.policy = p; }).catch(() => alert('JSON policy tidak valid')); }; }
+function stat() { const al = G.humans.filter(x => x.alive).length, tod = (G.t % 240) / 240; $('#st').textContent = `Hari ${(G.t / 240 | 0) + 1} ${tod > .7 ? '🌙' : '☀'} · 👥${al} · ${G.weather} · t${G.t}`;
+  $('#log').innerHTML = G.log.slice(0, 3).map(l => l.txt).join('<br>'); const p = G.pending; $('#choice').style.display = p && G.ritual ? 'block' : 'none'; if (p && G.ritual) $('#cd').textContent = Math.max(0, (G.ritual.end - G.t) / 5).toFixed(1) + 's'; }
+
+// ---------- loop ----------
+function loop(ts) { const dt = Math.min(.1, (ts - last) / 1000 || 0); last = ts;
+  if (!paused) { acc += dt * 5 * speed; let n = 0; while (acc >= 1 && n++ < 40) { const bf = G.fx.length; G.tick(); acc--; if (G.fx.some(f => f.k === 'lightning' && f.t === G.t)) thunder(); } } alpha = paused ? 1 : Math.min(1, acc);
+  if (follow && sel) { const px = sel.px + (sel.x - sel.px) * alpha; cam.x += (px * T - innerWidth / cam.z / 2 - cam.x) * .15; cam.y += ((sel.py + (sel.y - sel.py) * alpha) * T - innerHeight / cam.z / 2 - cam.y) * .15; }
+  draw(ts); requestAnimationFrame(loop); }
+setInterval(() => { info(); stat(); if (aiOpen) aiPanel(); }, 400);
+window.PDGame = {get G() { return G; }, newWorld, cam};
+newWorld({seed: 7}); cam.z = Math.max(2, Math.min(4, innerWidth / 320)); cam.x = G.spawn.x * T - innerWidth / cam.z / 2; cam.y = G.spawn.y * T - innerHeight / cam.z / 2; requestAnimationFrame(loop);
+</script></body></html>
