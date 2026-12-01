@@ -13,7 +13,7 @@ const html = fs.readFileSync(path.join(R, 'index.html'), 'utf8'); vm.runInThisCo
 const assert = (c, m) => { if (!c) { console.error('FAIL', m); process.exit(1); } console.log('ok  ', m); };
 const G = () => PDGame.G; let ts = 0; const frames = n => { for (let i = 0; i < n; i++) { ts += 33; raf(ts); } };
 const ev = (t, x, y) => cv.h[t]({pointerId: 1, clientX: x, clientY: y, preventDefault: noop, deltaY: -1});
-frames(700); assert(G().t > 100 && calls.draw > 1000, `render+tick loop (t=${G().t}, draws=${calls.draw})`);
+frames(700); assert(G().t > 30 && calls.draw > 1000, `render+tick loop (t=${G().t}, draws=${calls.draw})`);
 assert(Object.keys(window.PD_POLICIES).join() === 'baseline,claude,hybrid,chatgpt', 'policies.js loaded');
 const h = G().humans.find(x => x.alive), sx = ((h.x + .5) * 16 - PDGame.cam.x) * PDGame.cam.z, sy = ((h.y + .5) * 16 - PDGame.cam.y) * PDGame.cam.z;
 ev('pointerdown', sx, sy); ev('pointerup', sx, sy); info(); aiPanel(); stat(); assert(true, 'select human + info/ai panels render');

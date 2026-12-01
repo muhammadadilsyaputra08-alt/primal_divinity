@@ -34,12 +34,12 @@ h4{margin:6px 0 2px;color:var(--ac);font-size:12px}table{border-collapse:collaps
 <script src="policies.js" onerror="void 0"></script>
 <script src="pd_engine.js"></script><script src="pd_core.js"></script>
 <script>
-const T = 16, $ = s => document.querySelector(s), IM = {};
+const TPS = 2, T = 16, $ = s => document.querySelector(s), IM = {};
 const img = p => IM[p] || (IM[p] = Object.assign(new Image(), {src: 'assets/' + p})), ready = i => i.complete && i.naturalWidth > 0;
 const icon = (p, t) => `<img class="i" src="assets/ui/icons/${p}.png" alt="${t || ''}" title="${t || ''}">`;
 const POL = Object.assign({baseline: {name: 'baseline', params: {}}}, window.PD_POLICIES || {});
 const cv = $('#c'), ctx = cv.getContext('2d'); let G, cam = {x: 0, y: 0, z: 3}, mode = 'view', tool = 'select', brush = 1, speed = 1, paused = false, sel = null, follow = false, acc = 0, alpha = 1, aiOpen = false, last = 0, snd = null;
-function newWorld(o) { const pol = G ? G.policy : (POL.claude || POL.baseline); G = PDCore.create(o); G.policy = pol; G.askGod = true; sel = null; follow = false; cam.x = G.spawn.x * T; cam.y = G.spawn.y * T; resize(); }
+function newWorld(o) { const pol = G ? G.policy : (POL.claude || POL.baseline); G = PDCore.create(Object.assign({ritual_ticks: Math.round(5 * TPS)}, o)); G.policy = pol; G.askGod = true; sel = null; follow = false; cam.x = G.spawn.x * T; cam.y = G.spawn.y * T; resize(); }
 function resize() { const d = devicePixelRatio || 1; cv.width = innerWidth * d; cv.height = innerHeight * d; cam.d = d; }
 addEventListener('resize', resize);
 function beep(f, d, ty, v) { try { snd = snd || new AudioContext(); const o = snd.createOscillator(), g = snd.createGain(); o.type = ty || 'square'; o.frequency.value = f; g.gain.value = v || .04; o.connect(g); g.connect(snd.destination); o.start(); g.gain.exponentialRampToValueAtTime(.0001, snd.currentTime + d); o.stop(snd.currentTime + d); } catch (e) {} }
@@ -52,7 +52,7 @@ const TER = [['grass', 0], ['dirt', 1], ['sand', 2], ['mud', 3], ['stone', 4], [
 const OBJ = ['tree', 'bush', 'rock', 'mush', 'altar', 'pond', 'sacred_tree', 'crater', 'hut', 'human', 'child', 'rex', 'trike', 'erase'];
 const ic = n => n.startsWith('gp_') ? 'god_powers/icon_' + n : 'editor/icon_' + n;
 $('#top').innerHTML = `<button id="mV" class="on">${icon('gameplay/icon_mode_view', 'View')} View</button><button id="mE">${icon('gameplay/icon_mode_editor', 'Editor')} Editor</button>
-<button id="pp">${icon('gameplay/icon_time_pause', 'Pause')}</button><button data-s="1" class="sp on">1x</button><button data-s="3" class="sp">3x</button><button data-s="8" class="sp">8x</button>
+<button id="pp">${icon('gameplay/icon_time_pause', 'Pause')}</button><button data-s="0.5" class="sp">½x</button><button data-s="1" class="sp on">1x</button><button data-s="3" class="sp">3x</button><button data-s="8" class="sp">8x</button>
 <button id="zo">${icon('gameplay/icon_zoom_out', '-')}</button><button id="zi">${icon('gameplay/icon_zoom_in', '+')}</button><button id="fl">${icon('gameplay/icon_camera_follow', 'Follow')} Ikuti</button><button id="cc">${icon('gameplay/icon_camera_center', 'Center')}</button>
 <button id="ab">${icon('gameplay/icon_ai_monitor', 'AI')} AI Monitor</button><span id="st"></span>`;
 $('#god').innerHTML = `<div class="row"><b>${icon('gameplay/icon_god_power')} Kekuatan Dewa</b><button id="gx">–</button></div><div id="gb">` + GOD.map(g => `<button data-t="${g[0]}" title="${g[2]}">${icon(ic(g[1]), g[2])}</button>`).join('') + `</div>`;
@@ -94,7 +94,7 @@ cv.addEventListener('pointermove', e => { if (!ptr.has(e.pointerId)) return; ptr
   if (Math.hypot(e.clientX - drag.x, e.clientY - drag.y) > 5) drag.moved = true; if (drag.moved) { cam.x = drag.cx - (e.clientX - drag.x) / cam.z; cam.y = drag.cy - (e.clientY - drag.y) / cam.z; follow = false; $('#fl').classList.remove('on'); } });
 cv.addEventListener('pointerup', e => { ptr.delete(e.pointerId); if (drag && !drag.moved && !drag.paint && ptr.size === 0) act(e); if (!ptr.size) drag = null; });
 cv.addEventListener('wheel', e => { e.preventDefault(); zoom(e.deltaY < 0 ? 1.15 : .87, e.clientX, e.clientY); }, {passive: false});
-addEventListener('keydown', e => { const k = e.key; if (k === ' ') { $('#pp').click(); e.preventDefault(); } else if (k === '+' || k === '=') zoom(1.25); else if (k === '-') zoom(.8); else if (k === '1' || k === '2' || k === '3') document.querySelectorAll('.sp')[+k - 1].click(); else if (k.startsWith('Arrow')) { const s = 40 / cam.z; cam.x += k === 'ArrowRight' ? s : k === 'ArrowLeft' ? -s : 0; cam.y += k === 'ArrowDown' ? s : k === 'ArrowUp' ? -s : 0; } });
+addEventListener('keydown', e => { const k = e.key; if (k === ' ') { $('#pp').click(); e.preventDefault(); } else if (k === '+' || k === '=') zoom(1.25); else if (k === '-') zoom(.8); else if (k >= '0' && k <= '3') document.querySelectorAll('.sp')[+k].click(); else if (k.startsWith('Arrow')) { const s = 40 / cam.z; cam.x += k === 'ArrowRight' ? s : k === 'ArrowLeft' ? -s : 0; cam.y += k === 'ArrowDown' ? s : k === 'ArrowUp' ? -s : 0; } });
 
 // ---------- rendering ----------
 const HROW = {gather: [12, 4], forage: [12, 4], hunt: [12, 4], craft: [14, 4], build: [15, 4], eat: [16, 4], drink: [16, 4], rest: [17, 2], socialize: [18, 4], tame: [18, 4], worship: [19, 4]};
@@ -150,11 +150,11 @@ function aiPanel() { const sA = G.stats.actions, tot = Object.values(sA).reduce(
     (R ? `<h4>Perbandingan AI (sandbox, seed ${R.seeds.length}x)</h4><table><tr><th></th><th>komposit</th><th>survive</th></tr>` + Object.entries(R.summary).map(([k, v]) => `<tr><td>${k}</td><td>${v.composite}</td><td>${v.survival_rate}</td></tr>`).join('') + '</table>' : '<div>Jalankan evaluate.py untuk perbandingan.</div>');
   $('#pol').onchange = e => { G.policy = POL[e.target.value]; }; $('#imp').onchange = e => { const f = e.target.files[0]; if (!f) return; f.text().then(t => { const p = JSON.parse(t); if (!p.params && !p.name) throw 0; p.name = p.name || f.name; p.params = p.params || {}; POL[p.name] = p; G.policy = p; }).catch(() => alert('JSON policy tidak valid')); }; }
 function stat() { const al = G.humans.filter(x => x.alive).length, tod = (G.t % 240) / 240; $('#st').textContent = `Hari ${(G.t / 240 | 0) + 1} ${tod > .7 ? '🌙' : '☀'} · 👥${al} · ${G.weather} · t${G.t}`;
-  $('#log').innerHTML = G.log.slice(0, 3).map(l => l.txt).join('<br>'); const p = G.pending; $('#choice').style.display = p && G.ritual ? 'block' : 'none'; if (p && G.ritual) $('#cd').textContent = Math.max(0, (G.ritual.end - G.t) / 5).toFixed(1) + 's'; }
+  $('#log').innerHTML = G.log.slice(0, 3).map(l => l.txt).join('<br>'); const p = G.pending; $('#choice').style.display = p && G.ritual ? 'block' : 'none'; if (p && G.ritual) $('#cd').textContent = Math.max(0, (G.ritual.end - G.t) / TPS).toFixed(1) + 's'; }
 
 // ---------- loop ----------
 function loop(ts) { const dt = Math.min(.1, (ts - last) / 1000 || 0); last = ts;
-  if (!paused) { acc += dt * 5 * speed; let n = 0; while (acc >= 1 && n++ < 40) { const bf = G.fx.length; G.tick(); acc--; if (G.fx.some(f => f.k === 'lightning' && f.t === G.t)) thunder(); } } alpha = paused ? 1 : Math.min(1, acc);
+  if (!paused) { acc += dt * TPS * speed; let n = 0; while (acc >= 1 && n++ < 40) { const bf = G.fx.length; G.tick(); acc--; if (G.fx.some(f => f.k === 'lightning' && f.t === G.t)) thunder(); } } alpha = paused ? 1 : Math.min(1, acc);
   if (follow && sel) { const px = sel.px + (sel.x - sel.px) * alpha; cam.x += (px * T - innerWidth / cam.z / 2 - cam.x) * .15; cam.y += ((sel.py + (sel.y - sel.py) * alpha) * T - innerHeight / cam.z / 2 - cam.y) * .15; }
   draw(ts); requestAnimationFrame(loop); }
 setInterval(() => { info(); stat(); if (aiOpen) aiPanel(); }, 400);

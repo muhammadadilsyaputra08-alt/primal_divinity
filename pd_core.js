@@ -20,7 +20,7 @@
   }
 
   function create(opt) {
-    opt = Object.assign({seed:7, W:64, H:44, humans:12, predators:2, herbs:6, p_bless:0.4, food:1, regrow:40}, opt || {});
+    opt = Object.assign({seed:7, W:64, H:44, humans:12, predators:2, herbs:6, p_bless:0.4, food:1, regrow:40, ritual_ticks:25}, opt || {});
     const G = {opt, W:opt.W, H:opt.H, t:0, rng:mulberry(opt.seed), terr:null, objs:new Map(), shrines:[], huts:[], humans:[], dinos:[], fx:[], log:[], trace:[], stats:{actions:{}}, nid:0,
       weather:'clear', ritual:null, askGod:false, policy:{name:'baseline', params:{}}, doctrine:{lightning_is_approval:0, offering_brings_luck:0, pond_is_pure:0, beast_is_guardian:0},
       ev:{hits:0,episodes:0,rituals:0,shares:0,discoveries:0,socials:0,interrupts:0,decisions:0,tamed:0,homes:0,births:0,deaths:0}, sat:[], dirty:true, shore:[]};
@@ -189,7 +189,7 @@
           a.task = tk = mk(a, d.act); a.prev = tk.a; }
         a.act = tk.a;
         if (tk.tgt && cheb(a, tk.tgt) > 1) { if (!stepTo(a, tk.tgt, tk)) { tk.stuck++; if (tk.nopath) { for (const k in a.known) a.known[k].delete(idx(tk.tgt.x, tk.tgt.y)); a.task = null; continue; } } tk.ttl--; if (tk.stuck > 3 || tk.ttl <= 0) a.task = null; continue; }
-        if (tk.a === 'worship') { if (!G.ritual) { if (a.inv.food < 2) { a.task = null; continue; } a.inv.food -= 2; G.ritual = {agent:a, shrine:tk.tgt, start:t, end:t+25, choice:null}; if (G.askGod) G.pending = G.ritual; G.fx.push({k:'circle', x:tk.tgt.x, y:tk.tgt.y, t}); }
+        if (tk.a === 'worship') { if (!G.ritual) { if (a.inv.food < 2) { a.task = null; continue; } a.inv.food -= 2; G.ritual = {agent:a, shrine:tk.tgt, start:t, end:t+G.opt.ritual_ticks, choice:null}; if (G.askGod) G.pending = G.ritual; G.fx.push({k:'circle', x:tk.tgt.x, y:tk.tgt.y, t}); }
           if (G.ritual && G.ritual.agent === a) { if (t >= G.ritual.end) { resolveRitual(G.ritual); a.task = null; } } else if (++tk.waited > 40) a.task = null; continue; }
         if (--tk.dur <= 0) { finish(a, tk); a.task = null; } }
       if (t % 300 === 0 && G.humans.filter(h => h.alive).length < 30) { const ad = G.humans.filter(h => h.alive && !h.child);

@@ -20,7 +20,7 @@ node tests/headless_core.js && node tests/smoke_ui.js
 | `assets/` | Aset asli (tidak diubah) |
 
 ## Kontrol
-Seret = geser kamera · roda/cubit = zoom · klik makhluk = detail (kebutuhan, trait, personality, memori, pengetahuan, belief, ikatan) · **Ikuti** = camera follow · Spasi = jeda · 1/2/3 = kecepatan.
+Seret = geser kamera · roda/cubit = zoom · klik makhluk = detail (kebutuhan, trait, personality, memori, pengetahuan, belief, ikatan) · **Ikuti** = camera follow · Spasi = jeda · 0/1/2/3 = kecepatan ½x/1x/3x/8x (1x = 2 tick/dtk, 1 hari game = 120 dtk).
 **View Mode**: panel Kekuatan Dewa (berkah, kutuk, beri benda, pendamping, petir, gunung api, hujan, badai, tinggi/rendah, sungai, danau, rawa, gersang, tumbuhkan). **Editor Mode**: kuas terrain, objek, altar/kolam/pohon keramat/kawah, rumah, spawn manusia/anak/rex/trike, penghapus, pengaturan populasi/lingkungan, **Ekspor skenario** (JSON untuk sandbox). **God Choice**: saat persembahan, timer 5 dtk; pilih Berkah/Kutuk/Abaikan (jika tidak, hasil acak sesuai `p_bless`) dan petir muncul. **AI Monitor**: ganti avatar langsung (baseline/claude/hybrid/impor JSON), statistik keputusan, metrik live, decision trace, perbandingan laporan.
 
 ## Sintesis Hybrid AI (ChatGPT + Gemini + Grok + Claude)
@@ -47,7 +47,7 @@ Catatan jujur: selisih ≈0.01 kecil dan belum diuji signifikansinya; menumpuk s
 - **Belum diuji di browser sungguhan** (tidak ada browser di lingkungan build); render diuji dengan stub dan peta terrain diperiksa lewat render PIL. Tampilan, performa mobile, dan tata letak panel perlu dicek manual.
 - Sandbox Python adalah dunia headless yang disederhanakan (36×36, 13 aksi sama, satu altar); `pd_core.js` lebih kaya (pathfinding BFS, banyak shrine, cuaca, kelahiran, doktrin). Yang identik terjaga hanya kontrak + mesin skor; skor sandbox tidak otomatis sama dengan hasil di game.
 - Hipotesis peran tiap AI (PRD 10.3–10.5) hanya teruji sebagai skor komposit di dunia sandbox sederhana; belum ada uji ablasi per-plugin.
-- **APK belum pernah dibangun** di lingkungan ini (tidak ada Gradle/Android SDK/jaringan); XML dan workflow hanya divalidasi sintaksnya. Build pertama di GitHub Actions mungkin butuh perbaikan kecil (versi plugin Gradle, lisensi SDK). Tidak ada Gradle wrapper (jar biner); CI memakai Gradle 8.9 terpasang.
+- **APK belum pernah dibangun** di lingkungan ini (tidak ada Gradle/Android SDK/jaringan); XML dan workflow hanya divalidasi sintaksnya. Run CI pertama gagal di langkah setup-android (sudah diganti penerimaan lisensi SDK bawaan runner); langkah Gradle belum pernah berjalan. Tidak ada Gradle wrapper (jar biner); CI memakai Gradle 8.9 terpasang.
 - Penjinakan, pembangunan rumah, dan pengorbanan diri terimplementasi tetapi jarang/tidak terpicu secara organik dalam run uji (`tamed`/`homes` = 0 pada beberapa seed); jalur penjinakan lewat God Power "Pendamping" teruji.
 - Belum ada: audio aset (hanya bunyi WebAudio sederhana), air dangkal tidak bisa dilewati, transisi tepi terrain (autotile) tidak dipakai, sprite karakter khusus (Storm-Touched dst.) belum dimunculkan, simpan/muat dunia, kontrol sentuh hanya geser + cubit zoom, mutasi/evolusi trait sederhana.
 - Seluruh aset yang dibutuhkan tersedia; tidak ada aset baru yang dibuat.

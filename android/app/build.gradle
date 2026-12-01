@@ -5,8 +5,8 @@ android {
     defaultConfig {
         applicationId 'com.primaldivinity.game'
         minSdk 24; targetSdk 34
-        versionCode (System.getenv('VERSION_CODE') ?: '1').toInteger()
-        versionName System.getenv('VERSION_NAME') ?: '0.1.0'
+        versionCode = ((System.getenv('VERSION_CODE') ?: '1') as Integer)
+        versionName = System.getenv('VERSION_NAME') ?: '0.1.0'
     }
     signingConfigs {
         release {   // only active when the keystore secrets are provided by CI
@@ -21,7 +21,7 @@ android {
     }
     compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
     kotlinOptions { jvmTarget = '17' }
-    sourceSets { main { assets.srcDirs = ["$buildDir/generated/www"] } }
+    sourceSets { main { assets.srcDirs = ["$buildDir/webassets"] } }
 }
 dependencies { implementation 'androidx.webkit:webkit:1.11.0' }
 
@@ -31,6 +31,6 @@ tasks.register('syncWeb', Copy) {
         include 'index.html', 'pd_core.js', 'pd_engine.js', 'policies.js', 'assets/**'
         into 'www'
     }
-    into "$buildDir/generated"
+    into "$buildDir/webassets"
 }
 preBuild.dependsOn 'syncWeb'
